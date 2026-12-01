@@ -45,11 +45,14 @@ Through two internships at **AdsAgency.vn** and **YOOT Edu**, I have built **10+
 ![Redux](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white)
 ![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
 
-### Backend & Tools
+### Backend, Desktop & Tools
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Electron](https://img.shields.io/badge/Electron-47848F?style=for-the-badge&logo=electron&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
 
@@ -69,9 +72,22 @@ Through two internships at **AdsAgency.vn** and **YOOT Edu**, I have built **10+
 - Integrated **MediaRecorder API** (`getUserMedia`) for browser Speaking recording with real-time waveform visualization, and **Google Gemini AI SDK** for structured JSON Writing Band Score evaluation.
 - Eliminated audio playback memory leaks via `useEffect` cleanups and unit-tested scoring logic with **Vitest**.
 
-### 3. Additional Projects
-- **Axiom — Enterprise Meeting Protocol**: On-premise enterprise meeting OS built with **Next.js 16**, **FastAPI**, **LiveKit WebRTC**, and **Whisper/Llama-3 AI** ([Repository](https://github.com/khoazandev/Axiom-meeting-protocol)).
-- **NovaCart — E-Commerce Frontend Platform**: Modern shopping flow with **React.js**, **Vite**, **Context API + useReducer**, dynamic filtering, checkout validation, and Admin Dashboard ([Repository](https://github.com/khoazandev/NovaCart)).
+### 3. Axiom — Enterprise Meeting Protocol (DX-OS)
+- **Links:** [Repository](https://github.com/khoazandev/Axiom-meeting-protocol)
+- On-premise enterprise meeting OS built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, and **FastAPI**.
+- Engineered **LiveKit WebRTC** video rooms with real-time camera blur and virtual backgrounds, mandatory **Agenda Gates**, and a **live RAG overview** workspace.
+- Integrated real-time **STT translation**, **Whisper** transcription, and **Llama-3** task/decision extractors backed by **35 automated backend tests** and **Docker/Kubernetes** deployment.
+
+### 4. InterviewBridge AI — Real-time Bilingual (`EN → VI`) AI Interview Copilot & CLI
+- **Links:** [Repository](https://github.com/khoazandev/InterviewBridge-AI) · [Release v1.0.0](https://github.com/khoazandev/InterviewBridge-AI/releases/latest)
+- Built an **Electron** desktop app (`.exe` installer), interactive **`npx` CLI**, and multi-agent **Skill** for real-time bilingual interview preparation and assistance.
+- Engineered a **100% offline NVIDIA GPU `CTranslate2` pipeline** (`faster-whisper` CUDA + idiom-aware `NLLB-200`) with Windows loopback audio capture and responsive **VAD**.
+- Grounded B1–B2 response suggestions strictly in candidate **CV + JD** via a **0ms 31-intent HR playbook** and **Google Gemini AI SDK** / **`llama.cpp` Vulkan** / **Ollama**.
+
+### Open-Source Developer Tools & Additional Projects
+- **Multi Agent CLI** ([Repository](https://github.com/khoazandev/multi-agent-cli) · [Release v1.0.0](https://github.com/khoazandev/multi-agent-cli/releases/latest)) — Native **Rust (`eframe`)** Windows desktop app & **Ubuntu WSL Herdr** workbench for running isolated multi-account AI coding CLI sessions with drag-and-drop repo registration, conversation history resume & SHA-256 verified setup.
+- **WordPress Agent Skills** ([Repository](https://github.com/khoazandev/Wordpress-agent-skills)) — Multi-agent WordPress & Flatsome agency skill pack (**5 skills** for Flatsome CSS, UX Builder, zero-hardcode `functions.php`, and handover packaging) with an atomic **`npx` CLI** installer & multi-OS GitHub Actions CI.
+- **NovaCart — E-Commerce Frontend Platform** ([Repository](https://github.com/khoazandev/NovaCart)) — Modern shopping flow with **React.js**, **Vite**, **Context API + useReducer**, dynamic filtering, checkout validation, and Admin Dashboard.
 
 ---
 

@@ -89,7 +89,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "skills.cat.state": "State Management & APIs",
     "skills.cat.tools": "Tools, AI & Optimization",
     "skills.cat.backend": "Backend & Databases",
-    "skills.cat.mobile": "DevOps & CMS",
+    "skills.cat.mobile": "Desktop, DevOps & CMS",
 
     "awards.label": "// honors & recognition",
     "awards.title": "Awards & Achievements",
@@ -114,6 +114,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "projects.title": "Featured Projects",
     "projects.featured": "Flagship Project",
     "projects.liveDemo": "Live Demo",
+    "projects.release": "Release v1.0",
     "projects.sourceCode": "Source Code",
     "projects.0.role": "Frontend Developer (Team of 5) · Dec 2024 – Jun 2025",
     "projects.0.desc":
@@ -129,9 +130,10 @@ const translations: Record<Locale, Record<string, string>> = {
     "projects.1.h3": "Resolved audio memory leaks & unit-tested scoring with Vitest",
     "projects.2.role": "Full-Stack Engineer · 2026",
     "projects.2.desc":
-      "On-premise enterprise meeting protocol (DX-OS) with LiveKit WebRTC video rooms, mandatory agenda gates, Whisper real-time transcription, and Llama-3 meeting summaries.",
-    "projects.2.h1": "LiveKit WebRTC video calling & AI Whisper/Llama-3 pipeline",
-    "projects.2.h2": "35 automated backend tests & Docker/PostgreSQL architecture",
+      "On-premise enterprise meeting OS (DX-OS) built with Next.js 16, React 19, Tailwind CSS v4 & FastAPI, featuring LiveKit WebRTC camera blur/virtual backgrounds, mandatory Agenda Gates, live RAG overview, and Whisper/Llama-3 AI pipelines.",
+    "projects.2.h1": "LiveKit WebRTC rooms with real-time camera blur & virtual backgrounds",
+    "projects.2.h2": "Live RAG overview, real-time STT translation & AI task/decision extractors",
+    "projects.2.h3": "35 automated backend tests, Alembic migrations & Docker/K8s deployment",
     "projects.3.role": "Frontend Developer · 2026",
     "projects.3.desc":
       "Modern React + Vite e-commerce frontend featuring dynamic product filtering, persistent shopping cart, validated checkout flow, protected routes, and an Admin Dashboard.",
@@ -142,6 +144,24 @@ const translations: Record<Locale, Record<string, string>> = {
       "Enterprise Spring Boot backend powering SmartHire with JWT authentication, Role-Based Access Control (RBAC), job/company management APIs, and Dockerized deployment.",
     "projects.4.h1": "Spring Security, JWT refresh rotation & RBAC permissions",
     "projects.4.h2": "RESTful API architecture, file storage & dashboard analytics",
+    "projects.5.role": "Creator & Full-Stack / AI Engineer (Solo) · Nov 2026",
+    "projects.5.desc":
+      "Real-time bilingual (EN → VI) AI interview copilot, desktop app, npx CLI & Agent Skill grounded in candidate CV + JD with offline GPU speech recognition and translation.",
+    "projects.5.h1": "100% offline GPU CTranslate2 pipeline (faster-whisper CUDA + idiom-aware NLLB-200) & loopback VAD",
+    "projects.5.h2": "0ms 31-intent HR playbook & CV/JD-grounded B1–B2 responses (Gemini AI SDK / llama.cpp Vulkan / Ollama)",
+    "projects.5.h3": "Packaged Windows 11 .exe installer (v1.0.0), interactive npx CLI & multi-agent Skill",
+    "projects.6.role": "Creator & Systems Developer (Solo) · Nov 2026",
+    "projects.6.desc":
+      "Native Rust (eframe) Windows desktop app & Ubuntu WSL Herdr workbench for orchestrating multiple isolated AI coding CLI sessions across accounts and repositories.",
+    "projects.6.h1": "Native Rust desktop manager with drag-and-drop repo registration, account grouping & terminal focus",
+    "projects.6.h2": "Isolated per-project/account conversation history resume, pane lock handoff & shared skills",
+    "projects.6.h3": "SHA-256 pinned Herdr/Go toolchain installer & packaged Windows/WSL v1.0.0 release",
+    "projects.7.role": "Creator & Tooling Engineer (Solo) · Oct 2026",
+    "projects.7.desc":
+      "Multi-agent WordPress & Flatsome agency skill pack for Antigravity, Claude Code & Codex with an atomic Node.js ESM CLI installer and automated test matrix.",
+    "projects.7.h1": "5 agency skills: Flatsome CSS architecture, UX Builder, zero-hardcode functions.php & handover packaging",
+    "projects.7.h2": "Atomic npx installer with marker tracking, --dry-run, conflict backup (--force) & --uninstall",
+    "projects.7.h3": "Multi-OS GitHub Actions CI validation & bilingual EN/VI documentation",
 
     "contact.label": "// get in touch",
     "contact.title": "Let's Build Together",
@@ -173,7 +193,7 @@ const translations: Record<Locale, Record<string, string>> = {
       "React.js, Next.js, TypeScript, TailwindCSS, Redux Toolkit, Zustand, React Hook Form, Zod, Axios, RESTful APIs, Figma (pixel-perfect slicing), Vitest, and Google Gemini AI SDK.",
     "chat.q.projects": "Top Projects?",
     "chat.a.projects":
-      "1) SmartHire (Next.js + TS + Zustand recruitment platform with drag-drop Kanban, Live CV Builder & 13+ APIs) and 2) IELTS Mock Test & AI Platform (React + Vite + Gemini AI SDK + MediaRecorder Speaking visualizer).",
+      "Flagships: 1) SmartHire (Next.js + TS + Zustand Kanban & CV Builder) & 2) IELTS_WEB (React + Vite + Gemini AI SDK). Recent builds: Axiom (Next.js 16 + LiveKit WebRTC + Live RAG), InterviewBridge AI (Electron + GPU CTranslate2 + npx CLI), Multi Agent CLI (Rust + WSL Herdr), and WordPress Agent Skills.",
     "chat.q.contact": "Contact & CV?",
     "chat.a.contact":
       "Email: levankhoa2004@gmail.com · Phone: 0766 772 215 · LinkedIn: linkedin.com/in/khoazandev.",
@@ -265,7 +285,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "skills.cat.state": "Quản lý State & Thư viện",
     "skills.cat.tools": "Công cụ, AI & Tối ưu",
     "skills.cat.backend": "Backend & Cơ sở dữ liệu",
-    "skills.cat.mobile": "DevOps & CMS",
+    "skills.cat.mobile": "Desktop, DevOps & CMS",
 
     "awards.label": "// giải thưởng & thành tích",
     "awards.title": "Giải thưởng & Thành tích",
@@ -290,6 +310,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "projects.title": "Dự án Tiêu biểu",
     "projects.featured": "Dự án Trọng điểm",
     "projects.liveDemo": "Bản chạy thử",
+    "projects.release": "Bản phát hành v1.0",
     "projects.sourceCode": "Mã nguồn",
     "projects.0.role": "Frontend Developer (Nhóm 5 người) · 12/2024 – 06/2025",
     "projects.0.desc":
@@ -305,9 +326,10 @@ const translations: Record<Locale, Record<string, string>> = {
     "projects.1.h3": "Xử lý triệt để memory leak audio & viết unit test với Vitest",
     "projects.2.role": "Full-Stack Engineer · 2026",
     "projects.2.desc":
-      "Hệ điều hành phòng họp doanh nghiệp (DX-OS) tích hợp gọi video LiveKit WebRTC, kiểm duyệt chương trình họp (Agenda Gate), nhận diện giọng nói Whisper & tóm tắt AI Llama-3.",
-    "projects.2.h1": "LiveKit WebRTC video call & luồng AI Whisper/Llama-3",
-    "projects.2.h2": "35 bài test backend tự động & kiến trúc Docker/PostgreSQL",
+      "Hệ điều hành phòng họp doanh nghiệp on-premise (DX-OS) với Next.js 16, React 19, Tailwind CSS v4 & FastAPI, tích hợp LiveKit WebRTC hỗ trợ làm mờ/nền ảo camera, Agenda Gate, Live RAG và luồng AI Whisper/Llama-3.",
+    "projects.2.h1": "Phòng họp LiveKit WebRTC kèm hiệu ứng làm mờ & nền ảo camera thời gian thực",
+    "projects.2.h2": "Live RAG overview, dịch STT thời gian thực & AI trích xuất task/quyết định",
+    "projects.2.h3": "35 bài test backend tự động, Alembic migration & triển khai Docker/K8s",
     "projects.3.role": "Frontend Developer · 2026",
     "projects.3.desc":
       "Nền tảng thương mại điện tử React + Vite với bộ lọc sản phẩm động, giỏ hàng lưu trữ bền vững, luồng thanh toán xác thực form, route bảo vệ và trang quản trị Admin.",
@@ -318,6 +340,24 @@ const translations: Record<Locale, Record<string, string>> = {
       "Hệ thống Backend Spring Boot cung cấp API cho nền tảng SmartHire: xác thực JWT, phân quyền RBAC, quản lý tin tuyển dụng/doanh nghiệp và triển khai Docker.",
     "projects.4.h1": "Spring Security, JWT refresh token rotation & phân quyền RBAC",
     "projects.4.h2": "Kiến trúc RESTful API, lưu trữ file & thống kê dashboard",
+    "projects.5.role": "Tác giả & Full-Stack / AI Engineer (Cá nhân) · 11/2026",
+    "projects.5.desc":
+      "Trợ lý phỏng vấn song ngữ (EN → VI) thời gian thực gồm ứng dụng desktop Electron, npx CLI & Agent Skill bám sát CV + JD với nhận diện giọng nói và dịch thuật offline trên GPU.",
+    "projects.5.h1": "Pipeline GPU CTranslate2 offline 100% (faster-whisper CUDA + NLLB-200) & bắt âm loopback VAD",
+    "projects.5.h2": "Playbook 31 tình huống HR 0ms & gợi ý tiếng Anh B1–B2 sát CV/JD (Gemini AI SDK / llama.cpp / Ollama)",
+    "projects.5.h3": "Đóng gói bộ cài Windows 11 .exe (v1.0.0), CLI tương tác qua npx & Agent Skill đa nền tảng",
+    "projects.6.role": "Tác giả & Systems Developer (Cá nhân) · 11/2026",
+    "projects.6.desc":
+      "Ứng dụng desktop Windows viết bằng Rust thuần (eframe) kết hợp workbench Herdr trên Ubuntu WSL giúp chạy song song nhiều phiên AI coding CLI độc lập theo từng tài khoản và dự án.",
+    "projects.6.h1": "App desktop Rust kéo-thả thư mục để đăng ký repo, gom nhóm tài khoản & mở nhanh Windows Terminal",
+    "projects.6.h2": "Tách biệt lịch sử hội thoại theo cặp dự án/tài khoản, tự khôi phục phiên & dùng chung thư mục skills",
+    "projects.6.h3": "Trình cài đặt kiểm tra SHA-256 cho Herdr/Go & phát hành bản v1.0.0 cho Windows/WSL",
+    "projects.7.role": "Tác giả & Tooling Engineer (Cá nhân) · 10/2026",
+    "projects.7.desc":
+      "Bộ 5 Agent Skill chuyên sâu cho quy trình agency WordPress & Flatsome trên Antigravity, Claude Code và Codex kèm trình cài đặt CLI Node.js ESM nguyên tử (atomic).",
+    "projects.7.h1": "5 skill chuẩn agency: Flatsome CSS, UX Builder, functions.php không hardcode & đóng gói bàn giao",
+    "projects.7.h2": "CLI cài đặt qua npx an toàn với file marker, --dry-run, tự backup khi xung đột & --uninstall",
+    "projects.7.h3": "Tích hợp bộ test tự động & CI GitHub Actions đa hệ điều hành kèm tài liệu song ngữ EN/VI",
 
     "contact.label": "// kết nối",
     "contact.title": "Liên hệ & Hợp tác",
@@ -349,7 +389,7 @@ const translations: Record<Locale, Record<string, string>> = {
       "React.js, Next.js, TypeScript, TailwindCSS, Redux Toolkit, Zustand, React Hook Form, Zod, Axios, RESTful API, Figma (chuyển đổi pixel-perfect), Vitest, Google Gemini AI SDK và SEO On-page.",
     "chat.q.projects": "Dự án nổi bật?",
     "chat.a.projects":
-      "1) SmartHire (Nền tảng tuyển dụng Next.js + TS + Zustand với Kanban kéo-thả, CV Builder & 13+ APIs) và 2) IELTS Mock Test & AI Platform (React + Vite + Gemini AI SDK chấm điểm Writing & thu âm Speaking sóng âm).",
+      "Dự án trọng điểm: 1) SmartHire (Next.js + TS + Zustand Kanban & CV Builder) & 2) IELTS_WEB (React + Vite + Gemini AI SDK). Dự án mới: Axiom (Next.js 16 + LiveKit WebRTC + Live RAG), InterviewBridge AI (Electron + GPU CTranslate2 + npx CLI), Multi Agent CLI (Rust + WSL Herdr) & WordPress Agent Skills.",
     "chat.q.contact": "Liên hệ & Tải CV?",
     "chat.a.contact":
       "Email: levankhoa2004@gmail.com · SĐT: 0766 772 215 · LinkedIn: linkedin.com/in/khoazandev.",

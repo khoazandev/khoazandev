@@ -52,7 +52,18 @@ export default function LiveChat() {
     if (low.includes("stack") || low.includes("skill") || low.includes("kỹ năng") || low.includes("công nghệ")) {
       return t("chat.a.stack");
     }
-    if (low.includes("project") || low.includes("dự án") || low.includes("smarthire") || low.includes("ielts")) {
+    if (
+      low.includes("project") ||
+      low.includes("dự án") ||
+      low.includes("smarthire") ||
+      low.includes("ielts") ||
+      low.includes("axiom") ||
+      low.includes("interviewbridge") ||
+      low.includes("multi-agent") ||
+      low.includes("rust") ||
+      low.includes("wordpress") ||
+      low.includes("cli")
+    ) {
       return t("chat.a.projects");
     }
     if (low.includes("cv") || low.includes("email") || low.includes("liên hệ") || low.includes("contact") || low.includes("phone") || low.includes("sđt")) {

@@ -112,6 +112,9 @@ function TechMarquee() {
     "Spring Boot",
     "FastAPI",
     "LiveKit WebRTC",
+    "Electron",
+    "Rust",
+    "CTranslate2 AI",
     "Docker",
   ];
   const loop = [...items, ...items, ...items];
@@ -549,11 +552,25 @@ function Experience() {
 /* ================================================================
    PROJECTS (Flagship Spotlight with Live Previews + Filterable Grid)
    ================================================================ */
+interface ProjectItem {
+  title: string;
+  role: string;
+  desc: string;
+  featured: boolean;
+  preview?: string;
+  accent: string;
+  highlights: string[];
+  tech: string[];
+  github: string;
+  live?: string;
+  release?: string;
+}
+
 function Projects() {
   const { t } = useLocale();
   const [activeFilter, setActiveFilter] = useState("All");
 
-  const projectsData = [
+  const projectsData: ProjectItem[] = [
     {
       title: "SmartHire – Recruitment Platform",
       role: t("projects.0.role"),
@@ -584,9 +601,41 @@ function Projects() {
       desc: t("projects.2.desc"),
       featured: false,
       accent: "linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(16, 185, 129, 0.08))",
-      highlights: [t("projects.2.h1"), t("projects.2.h2")],
-      tech: ["Next.js", "TypeScript", "FastAPI", "LiveKit WebRTC", "Docker"],
+      highlights: [t("projects.2.h1"), t("projects.2.h2"), t("projects.2.h3")],
+      tech: ["Next.js", "TypeScript", "TailwindCSS", "Zustand", "FastAPI", "LiveKit WebRTC", "Docker"],
       github: "https://github.com/khoazandev/Axiom-meeting-protocol",
+    },
+    {
+      title: "InterviewBridge AI – Bilingual Interview Copilot",
+      role: t("projects.5.role"),
+      desc: t("projects.5.desc"),
+      featured: false,
+      accent: "linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.12))",
+      highlights: [t("projects.5.h1"), t("projects.5.h2"), t("projects.5.h3")],
+      tech: ["Electron", "Node.js", "Python", "CTranslate2", "Gemini AI SDK", "llama.cpp"],
+      github: "https://github.com/khoazandev/InterviewBridge-AI",
+      release: "https://github.com/khoazandev/InterviewBridge-AI/releases/latest",
+    },
+    {
+      title: "Multi Agent CLI – Rust Workbench & Desktop App",
+      role: t("projects.6.role"),
+      desc: t("projects.6.desc"),
+      featured: false,
+      accent: "linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(59, 130, 246, 0.1))",
+      highlights: [t("projects.6.h1"), t("projects.6.h2"), t("projects.6.h3")],
+      tech: ["Rust", "eframe", "Go", "Python", "WSL / Herdr", "PowerShell"],
+      github: "https://github.com/khoazandev/multi-agent-cli",
+      release: "https://github.com/khoazandev/multi-agent-cli/releases/latest",
+    },
+    {
+      title: "WordPress Agent Skills – Agency Skill Pack",
+      role: t("projects.7.role"),
+      desc: t("projects.7.desc"),
+      featured: false,
+      accent: "linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(168, 85, 247, 0.1))",
+      highlights: [t("projects.7.h1"), t("projects.7.h2"), t("projects.7.h3")],
+      tech: ["Node.js", "JavaScript", "PHP", "WordPress", "Flatsome", "GitHub Actions"],
+      github: "https://github.com/khoazandev/Wordpress-agent-skills",
     },
     {
       title: "NovaCart – E-Commerce Platform",
@@ -611,7 +660,7 @@ function Projects() {
   ];
 
   const allTechs = useMemo(() => {
-    return ["All", "Next.js", "React.js", "TypeScript", "Zustand", "TailwindCSS", "Gemini AI SDK", "Spring Boot", "FastAPI"];
+    return ["All", "Next.js", "React.js", "TypeScript", "Zustand", "TailwindCSS", "Gemini AI SDK", "Electron", "Rust", "Node.js", "FastAPI", "Spring Boot"];
   }, []);
 
   const filtered =
@@ -622,7 +671,7 @@ function Projects() {
   const featuredList = filtered.filter((p) => p.featured);
   const secondaryList = filtered.filter((p) => !p.featured);
 
-  const renderProjectCard = (p: (typeof projectsData)[number], i: number) => (
+  const renderProjectCard = (p: ProjectItem, i: number) => (
     <ScrollReveal key={p.title} delay={i * 0.08} variant="scale">
       <TiltCard className={p.featured ? "featured-tilt" : ""}>
         <div className={`project-card${p.featured ? " project-card-featured" : ""}`}>
@@ -696,6 +745,17 @@ function Projects() {
                   {t("projects.liveDemo")}
                 </a>
               )}
+              {p.release && (
+                <a
+                  href={p.release}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-action-btn primary"
+                >
+                  <FiDownload size={15} />
+                  {t("projects.release")}
+                </a>
+              )}
               <a
                 href={p.github}
                 target="_blank"
@@ -754,7 +814,7 @@ function Skills() {
   const skillsData = [
     {
       category: t("skills.cat.languages"),
-      items: ["JavaScript (ES6+)", "TypeScript", "HTML5 / CSS3", "C/C++ (Algorithms)", "Java", "Python"],
+      items: ["JavaScript (ES6+)", "TypeScript", "HTML5 / CSS3", "C/C++ (Algorithms)", "Java", "Python", "Rust"],
       icon: <FiCode size={20} />,
     },
     {
@@ -769,7 +829,7 @@ function Skills() {
     },
     {
       category: t("skills.cat.tools"),
-      items: ["Git / GitHub", "Vite & Vitest", "Google Gemini AI SDK", "MediaRecorder API", "On-page SEO", "PageSpeed / Lighthouse"],
+      items: ["Git / GitHub", "Vite & Vitest", "Google Gemini AI SDK", "CTranslate2 / Whisper", "Agent Skills & CLI", "MediaRecorder API", "On-page SEO", "PageSpeed / Lighthouse"],
       icon: <FiTool size={20} />,
     },
     {
@@ -779,7 +839,7 @@ function Skills() {
     },
     {
       category: t("skills.cat.mobile"),
-      items: ["Docker", "GitHub Actions CI/CD", "LiveKit WebRTC", "WordPress", "Vercel", "Cloudflare"],
+      items: ["Electron", "Docker", "GitHub Actions CI/CD", "LiveKit WebRTC", "WordPress", "Vercel", "Cloudflare"],
       icon: <FiSmartphone size={20} />,
     },
   ];
