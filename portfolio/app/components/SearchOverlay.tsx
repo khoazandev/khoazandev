@@ -10,14 +10,17 @@ interface SearchResult {
   subtitle: string;
   section: string;
   href: string;
+  projectSlug?: string;
 }
 
 export default function SearchOverlay({
   open,
   onClose,
+  onSelectProject,
 }: {
   open: boolean;
   onClose: () => void;
+  onSelectProject?: (slug: string) => void;
 }) {
   const { t } = useLocale();
   const [query, setQuery] = useState("");
@@ -45,14 +48,14 @@ export default function SearchOverlay({
   const allItems: SearchResult[] = [
     { title: "AdsAgency.vn — Web Designer & Frontend Intern", subtitle: "07/2026 – 10/2026 · 10+ Websites · PageSpeed 85+ · Figma", section: t("nav.experience"), href: "#experience" },
     { title: "YOOT Edu — Frontend Developer Intern", subtitle: "04/2026 – 07/2026 · React.js · TypeScript · Redux Toolkit · Lighthouse 88+", section: t("nav.experience"), href: "#experience" },
-    { title: "SmartHire – Recruitment Platform", subtitle: "Next.js · TypeScript · Zustand · Kanban · CV Builder", section: t("nav.projects"), href: "#projects" },
-    { title: "IELTS Mock Test & AI Platform", subtitle: "React.js · Vite · Gemini AI SDK · MediaRecorder API", section: t("nav.projects"), href: "#projects" },
-    { title: "Axiom – Enterprise Meeting OS", subtitle: "Next.js 16 · FastAPI · LiveKit WebRTC · Live RAG · Camera Effects", section: t("nav.projects"), href: "#projects" },
-    { title: "InterviewBridge AI – Bilingual Interview Copilot", subtitle: "Electron · GPU CTranslate2 · Gemini AI SDK · npx CLI · v1.0.0", section: t("nav.projects"), href: "#projects" },
-    { title: "Multi Agent CLI – Rust Workbench & Desktop App", subtitle: "Rust (eframe) · Go · WSL Herdr · Multi-Project Agent Manager · v1.0.0", section: t("nav.projects"), href: "#projects" },
-    { title: "WordPress Agent Skills – Agency Skill Pack", subtitle: "Node.js ESM · PHP · Flatsome · Atomic npx CLI · Multi-OS CI", section: t("nav.projects"), href: "#projects" },
-    { title: "NovaCart – E-Commerce Platform", subtitle: "React.js · Vite · Context API + useReducer · Admin Dashboard", section: t("nav.projects"), href: "#projects" },
-    { title: "SmartHire – Enterprise Backend API", subtitle: "Java · Spring Boot · Spring Security · JWT & RBAC", section: t("nav.projects"), href: "#projects" },
+    { title: "SmartHire – Recruitment Platform", subtitle: "Next.js · TypeScript · Zustand · Kanban · CV Builder", section: t("nav.projects"), href: "#projects", projectSlug: "smarthire" },
+    { title: "IELTS Mock Test & AI Platform", subtitle: "React.js · Vite · Gemini AI SDK · MediaRecorder API", section: t("nav.projects"), href: "#projects", projectSlug: "ielts-web" },
+    { title: "Axiom – Enterprise Meeting OS", subtitle: "Next.js 16 · FastAPI · LiveKit WebRTC · Live RAG · Camera Effects", section: t("nav.projects"), href: "#projects", projectSlug: "axiom" },
+    { title: "InterviewBridge AI – Bilingual Copilot", subtitle: "Electron · GPU CTranslate2 · Gemini AI SDK · npx CLI · v1.0.0", section: t("nav.projects"), href: "#projects", projectSlug: "interviewbridge-ai" },
+    { title: "Multi Agent CLI – Rust Workbench", subtitle: "Rust (eframe) · Go · WSL Herdr · Multi-Project Agent Manager · v1.0.0", section: t("nav.projects"), href: "#projects", projectSlug: "multi-agent-cli" },
+    { title: "WordPress Agent Skills – Agency Pack", subtitle: "Node.js ESM · PHP · Flatsome · Atomic npx CLI · Multi-OS CI", section: t("nav.projects"), href: "#projects", projectSlug: "wordpress-agent-skills" },
+    { title: "NovaCart – E-Commerce Platform", subtitle: "React.js · Vite · Context API + useReducer · Admin Dashboard", section: t("nav.projects"), href: "#projects", projectSlug: "novacart" },
+    { title: "SmartHire – Enterprise Backend API", subtitle: "Java · Spring Boot · Spring Security · JWT & RBAC", section: t("nav.projects"), href: "#projects", projectSlug: "smarthire-backend" },
     { title: "React.js / Next.js / TypeScript / TailwindCSS", subtitle: "Frontend & Pixel-Perfect Figma Slicing", section: t("nav.skills"), href: "#skills" },
     { title: "Redux Toolkit / Zustand / React Hook Form / Zod", subtitle: "State Management, Validation & Axios Interceptors", section: t("nav.skills"), href: "#skills" },
     { title: "Top 16 National Olympiad in Informatics (OLP)", subtitle: "PROCON Division · 2025", section: t("nav.about"), href: "#about" },
@@ -112,7 +115,15 @@ export default function SearchOverlay({
                     key={i}
                     href={r.href}
                     className="search-result-item"
-                    onClick={handleClose}
+                    onClick={(e) => {
+                      if (r.projectSlug && onSelectProject) {
+                        e.preventDefault();
+                        handleClose();
+                        onSelectProject(r.projectSlug);
+                      } else {
+                        handleClose();
+                      }
+                    }}
                   >
                     <div>
                       <div className="search-result-title">{r.title}</div>

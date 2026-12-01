@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import {
@@ -36,6 +36,8 @@ import TiltCard from "./components/TiltCard";
 import Preloader from "./components/Preloader";
 import SearchOverlay from "./components/SearchOverlay";
 import LiveChat from "./components/LiveChat";
+import ProjectDetailModal from "./components/ProjectDetailModal";
+import { getProjectDetail } from "./data/projectDetails";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/khoazandev";
 
@@ -553,6 +555,7 @@ function Experience() {
    PROJECTS (Flagship Spotlight with Live Previews + Filterable Grid)
    ================================================================ */
 interface ProjectItem {
+  slug: string;
   title: string;
   role: string;
   desc: string;
@@ -566,12 +569,13 @@ interface ProjectItem {
   release?: string;
 }
 
-function Projects() {
+function Projects({ onSelectProject }: { onSelectProject: (slug: string) => void }) {
   const { t } = useLocale();
   const [activeFilter, setActiveFilter] = useState("All");
 
   const projectsData: ProjectItem[] = [
     {
+      slug: "smarthire",
       title: "SmartHire – Recruitment Platform",
       role: t("projects.0.role"),
       desc: t("projects.0.desc"),
@@ -584,6 +588,7 @@ function Projects() {
       live: "https://khoazandev.github.io/smart-hire-web/",
     },
     {
+      slug: "ielts-web",
       title: "IELTS Mock Test & AI Platform",
       role: t("projects.1.role"),
       desc: t("projects.1.desc"),
@@ -596,17 +601,19 @@ function Projects() {
       live: "https://khoazandev.github.io/IELTS_WEB/",
     },
     {
+      slug: "axiom",
       title: "Axiom – Enterprise Meeting OS",
       role: t("projects.2.role"),
       desc: t("projects.2.desc"),
       featured: false,
       accent: "linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(16, 185, 129, 0.08))",
       highlights: [t("projects.2.h1"), t("projects.2.h2"), t("projects.2.h3")],
-      tech: ["Next.js", "TypeScript", "TailwindCSS", "Zustand", "FastAPI", "LiveKit WebRTC", "Docker"],
+      tech: ["Next.js", "TypeScript", "TailwindCSS", "Zustand", "FastAPI", "LiveKit"],
       github: "https://github.com/khoazandev/Axiom-meeting-protocol",
     },
     {
-      title: "InterviewBridge AI – Bilingual Interview Copilot",
+      slug: "interviewbridge-ai",
+      title: "InterviewBridge AI – Bilingual Copilot",
       role: t("projects.5.role"),
       desc: t("projects.5.desc"),
       featured: false,
@@ -617,7 +624,8 @@ function Projects() {
       release: "https://github.com/khoazandev/InterviewBridge-AI/releases/latest",
     },
     {
-      title: "Multi Agent CLI – Rust Workbench & Desktop App",
+      slug: "multi-agent-cli",
+      title: "Multi Agent CLI – Rust Workbench",
       role: t("projects.6.role"),
       desc: t("projects.6.desc"),
       featured: false,
@@ -628,33 +636,36 @@ function Projects() {
       release: "https://github.com/khoazandev/multi-agent-cli/releases/latest",
     },
     {
-      title: "WordPress Agent Skills – Agency Skill Pack",
+      slug: "wordpress-agent-skills",
+      title: "WordPress Agent Skills – Agency Pack",
       role: t("projects.7.role"),
       desc: t("projects.7.desc"),
       featured: false,
       accent: "linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(168, 85, 247, 0.1))",
       highlights: [t("projects.7.h1"), t("projects.7.h2"), t("projects.7.h3")],
-      tech: ["Node.js", "JavaScript", "PHP", "WordPress", "Flatsome", "GitHub Actions"],
+      tech: ["Node.js", "JavaScript", "PHP", "WordPress", "Flatsome", "CI/CD"],
       github: "https://github.com/khoazandev/Wordpress-agent-skills",
     },
     {
+      slug: "novacart",
       title: "NovaCart – E-Commerce Platform",
       role: t("projects.3.role"),
       desc: t("projects.3.desc"),
       featured: false,
       accent: "linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(59, 130, 246, 0.08))",
-      highlights: [t("projects.3.h1"), t("projects.3.h2")],
-      tech: ["React.js", "Vite", "React Router", "Context API"],
+      highlights: [t("projects.3.h1"), t("projects.3.h2"), t("projects.3.h3")],
+      tech: ["React.js", "Vite", "React Router", "Context API", "CSS3"],
       github: "https://github.com/khoazandev/NovaCart",
     },
     {
+      slug: "smarthire-backend",
       title: "SmartHire – Enterprise Backend API",
       role: t("projects.4.role"),
       desc: t("projects.4.desc"),
       featured: false,
       accent: "linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(0, 255, 136, 0.08))",
-      highlights: [t("projects.4.h1"), t("projects.4.h2")],
-      tech: ["Java", "Spring Boot", "Spring Security", "MySQL", "Docker"],
+      highlights: [t("projects.4.h1"), t("projects.4.h2"), t("projects.4.h3")],
+      tech: ["Java", "Spring Boot", "Spring Security", "PostgreSQL", "Docker"],
       github: "https://github.com/khoazandev/smart-hire-backend",
     },
   ];
@@ -710,7 +721,15 @@ function Projects() {
                 </span>
               )}
             </div>
-            <h3>{p.title}</h3>
+            <h3>
+              <button
+                type="button"
+                className="project-title-btn"
+                onClick={() => onSelectProject(p.slug)}
+              >
+                {p.title}
+              </button>
+            </h3>
           </div>
 
           <div className="project-body">
@@ -734,12 +753,20 @@ function Projects() {
             </div>
 
             <div className="project-actions">
+              <button
+                type="button"
+                className="project-action-btn primary"
+                onClick={() => onSelectProject(p.slug)}
+              >
+                <FiBookOpen size={15} />
+                {t("projects.details")}
+              </button>
               {p.live && (
                 <a
                   href={p.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="project-action-btn primary"
+                  className="project-action-btn"
                 >
                   <FiExternalLink size={15} />
                   {t("projects.liveDemo")}
@@ -750,10 +777,10 @@ function Projects() {
                   href={p.release}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="project-action-btn primary"
+                  className="project-action-btn"
                 >
                   <FiDownload size={15} />
-                  {t("projects.release")}
+                  {t("projects.releaseShort")}
                 </a>
               )}
               <a
@@ -763,7 +790,7 @@ function Projects() {
                 className="project-action-btn"
               >
                 <FiGithub size={15} />
-                {t("projects.sourceCode")}
+                {p.release ? t("projects.codeShort") : t("projects.sourceCode")}
               </a>
             </div>
           </div>
@@ -814,22 +841,22 @@ function Skills() {
   const skillsData = [
     {
       category: t("skills.cat.languages"),
-      items: ["JavaScript (ES6+)", "TypeScript", "HTML5 / CSS3", "C/C++ (Algorithms)", "Java", "Python", "Rust"],
+      items: ["JavaScript (ES6+)", "TypeScript", "HTML5 / CSS3", "C/C++", "Java", "Python", "Rust"],
       icon: <FiCode size={20} />,
     },
     {
       category: t("skills.cat.frontend"),
-      items: ["React.js", "Next.js", "TailwindCSS", "Framer Motion", "Responsive Web", "Figma (Pixel-Perfect UI/UX)"],
+      items: ["React.js", "Next.js", "TailwindCSS", "Framer Motion", "Responsive UI", "Figma UI/UX"],
       icon: <FiLayers size={20} />,
     },
     {
       category: t("skills.cat.state"),
-      items: ["Redux Toolkit", "Zustand", "React Hook Form", "Zod Validation", "Axios Interceptors", "RESTful APIs"],
+      items: ["Redux Toolkit", "Zustand", "React Hook Form", "Zod", "Axios Interceptors", "RESTful APIs"],
       icon: <FiCloud size={20} />,
     },
     {
       category: t("skills.cat.tools"),
-      items: ["Git / GitHub", "Vite & Vitest", "Google Gemini AI SDK", "CTranslate2 / Whisper", "Agent Skills & CLI", "MediaRecorder API", "On-page SEO", "PageSpeed / Lighthouse"],
+      items: ["Git / GitHub", "Vite & Vitest", "Gemini AI", "Whisper AI", "Agent Skills & CLI", "SEO & Lighthouse"],
       icon: <FiTool size={20} />,
     },
     {
@@ -839,7 +866,7 @@ function Skills() {
     },
     {
       category: t("skills.cat.mobile"),
-      items: ["Electron", "Docker", "GitHub Actions CI/CD", "LiveKit WebRTC", "WordPress", "Vercel", "Cloudflare"],
+      items: ["Electron", "Docker", "GitHub Actions", "LiveKit WebRTC", "WordPress", "Vercel / Cloudflare"],
       icon: <FiSmartphone size={20} />,
     },
   ];
@@ -1097,9 +1124,46 @@ function Contact() {
 /* ================================================================
    PAGE
    ================================================================ */
+const subscribeProjectParam = (callback: () => void) => {
+  window.addEventListener("popstate", callback);
+  window.addEventListener("projectchange", callback);
+  return () => {
+    window.removeEventListener("popstate", callback);
+    window.removeEventListener("projectchange", callback);
+  };
+};
+
+const getProjectParamSnapshot = () => {
+  const slug = new URLSearchParams(window.location.search).get("project");
+  return getProjectDetail(slug)?.slug ?? null;
+};
+
+const getProjectParamServerSnapshot = () => null;
+
 export default function Home() {
   const { t } = useLocale();
   const [searchOpen, setSearchOpen] = useState(false);
+
+  const selectedProjectSlug = useSyncExternalStore(
+    subscribeProjectParam,
+    getProjectParamSnapshot,
+    getProjectParamServerSnapshot,
+  );
+
+  const openProject = useCallback((slug: string) => {
+    if (!getProjectDetail(slug)) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("project", slug);
+    window.history.pushState(null, "", url.toString());
+    window.dispatchEvent(new Event("projectchange"));
+  }, []);
+
+  const closeProject = useCallback(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("project");
+    window.history.replaceState(null, "", url.toString());
+    window.dispatchEvent(new Event("projectchange"));
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -1123,14 +1187,23 @@ export default function Home() {
 
       <Navbar onSearchOpen={() => setSearchOpen(true)} />
 
-      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <SearchOverlay
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onSelectProject={openProject}
+      />
+      <ProjectDetailModal
+        slug={selectedProjectSlug}
+        onClose={closeProject}
+        onSelectSlug={openProject}
+      />
       <LiveChat />
 
       <main>
         <Hero />
         <TechMarquee />
         <Experience />
-        <Projects />
+        <Projects onSelectProject={openProject} />
         <Skills />
         <About />
         <Contact />
