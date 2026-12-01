@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiSearch, FiX, FiArrowUpRight } from "react-icons/fi";
 import { useLocale } from "../i18n";
@@ -16,11 +17,9 @@ interface SearchResult {
 export default function SearchOverlay({
   open,
   onClose,
-  onSelectProject,
 }: {
   open: boolean;
   onClose: () => void;
-  onSelectProject?: (slug: string) => void;
 }) {
   const { t } = useLocale();
   const [query, setQuery] = useState("");
@@ -110,30 +109,39 @@ export default function SearchOverlay({
                 {q.length === 0 && (
                   <div className="search-group-label">{t("search.quickLinks")}</div>
                 )}
-                {results.map((r, i) => (
-                  <a
-                    key={i}
-                    href={r.href}
-                    className="search-result-item"
-                    onClick={(e) => {
-                      if (r.projectSlug && onSelectProject) {
-                        e.preventDefault();
-                        handleClose();
-                        onSelectProject(r.projectSlug);
-                      } else {
-                        handleClose();
-                      }
-                    }}
-                  >
-                    <div>
-                      <div className="search-result-title">{r.title}</div>
-                      <div className="search-result-sub">{r.subtitle}</div>
-                    </div>
-                    <span className="search-result-section">
-                      {r.section} <FiArrowUpRight size={14} />
-                    </span>
-                  </a>
-                ))}
+                {results.map((r, i) =>
+                  r.projectSlug ? (
+                    <Link
+                      key={i}
+                      href={`/projects/${r.projectSlug}`}
+                      className="search-result-item"
+                      onClick={handleClose}
+                    >
+                      <div>
+                        <div className="search-result-title">{r.title}</div>
+                        <div className="search-result-sub">{r.subtitle}</div>
+                      </div>
+                      <span className="search-result-section">
+                        {r.section} <FiArrowUpRight size={14} />
+                      </span>
+                    </Link>
+                  ) : (
+                    <a
+                      key={i}
+                      href={r.href}
+                      className="search-result-item"
+                      onClick={handleClose}
+                    >
+                      <div>
+                        <div className="search-result-title">{r.title}</div>
+                        <div className="search-result-sub">{r.subtitle}</div>
+                      </div>
+                      <span className="search-result-section">
+                        {r.section} <FiArrowUpRight size={14} />
+                      </span>
+                    </a>
+                  ),
+                )}
               </div>
             ) : (
               <div className="search-no-results">

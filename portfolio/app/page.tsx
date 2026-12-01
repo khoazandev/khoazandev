@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import {
@@ -36,8 +37,6 @@ import TiltCard from "./components/TiltCard";
 import Preloader from "./components/Preloader";
 import SearchOverlay from "./components/SearchOverlay";
 import LiveChat from "./components/LiveChat";
-import ProjectDetailModal from "./components/ProjectDetailModal";
-import { getProjectDetail } from "./data/projectDetails";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/khoazandev";
 
@@ -569,7 +568,7 @@ interface ProjectItem {
   release?: string;
 }
 
-function Projects({ onSelectProject }: { onSelectProject: (slug: string) => void }) {
+function Projects() {
   const { t } = useLocale();
   const [activeFilter, setActiveFilter] = useState("All");
 
@@ -722,13 +721,9 @@ function Projects({ onSelectProject }: { onSelectProject: (slug: string) => void
               )}
             </div>
             <h3>
-              <button
-                type="button"
-                className="project-title-btn"
-                onClick={() => onSelectProject(p.slug)}
-              >
+              <Link href={`/projects/${p.slug}`} className="project-title-btn">
                 {p.title}
-              </button>
+              </Link>
             </h3>
           </div>
 
@@ -753,14 +748,10 @@ function Projects({ onSelectProject }: { onSelectProject: (slug: string) => void
             </div>
 
             <div className="project-actions">
-              <button
-                type="button"
-                className="project-action-btn primary"
-                onClick={() => onSelectProject(p.slug)}
-              >
+              <Link href={`/projects/${p.slug}`} className="project-action-btn primary">
                 <FiBookOpen size={15} />
                 {t("projects.details")}
-              </button>
+              </Link>
               {p.live && (
                 <a
                   href={p.live}
@@ -1124,46 +1115,9 @@ function Contact() {
 /* ================================================================
    PAGE
    ================================================================ */
-const subscribeProjectParam = (callback: () => void) => {
-  window.addEventListener("popstate", callback);
-  window.addEventListener("projectchange", callback);
-  return () => {
-    window.removeEventListener("popstate", callback);
-    window.removeEventListener("projectchange", callback);
-  };
-};
-
-const getProjectParamSnapshot = () => {
-  const slug = new URLSearchParams(window.location.search).get("project");
-  return getProjectDetail(slug)?.slug ?? null;
-};
-
-const getProjectParamServerSnapshot = () => null;
-
 export default function Home() {
   const { t } = useLocale();
   const [searchOpen, setSearchOpen] = useState(false);
-
-  const selectedProjectSlug = useSyncExternalStore(
-    subscribeProjectParam,
-    getProjectParamSnapshot,
-    getProjectParamServerSnapshot,
-  );
-
-  const openProject = useCallback((slug: string) => {
-    if (!getProjectDetail(slug)) return;
-    const url = new URL(window.location.href);
-    url.searchParams.set("project", slug);
-    window.history.pushState(null, "", url.toString());
-    window.dispatchEvent(new Event("projectchange"));
-  }, []);
-
-  const closeProject = useCallback(() => {
-    const url = new URL(window.location.href);
-    url.searchParams.delete("project");
-    window.history.replaceState(null, "", url.toString());
-    window.dispatchEvent(new Event("projectchange"));
-  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -1187,23 +1141,14 @@ export default function Home() {
 
       <Navbar onSearchOpen={() => setSearchOpen(true)} />
 
-      <SearchOverlay
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onSelectProject={openProject}
-      />
-      <ProjectDetailModal
-        slug={selectedProjectSlug}
-        onClose={closeProject}
-        onSelectSlug={openProject}
-      />
+      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
       <LiveChat />
 
       <main>
         <Hero />
         <TechMarquee />
         <Experience />
-        <Projects onSelectProject={openProject} />
+        <Projects />
         <Skills />
         <About />
         <Contact />

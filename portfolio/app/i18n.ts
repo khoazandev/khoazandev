@@ -188,6 +188,9 @@ const translations: Record<Locale, Record<string, string>> = {
     "detail.prevProject": "Previous",
     "detail.nextProject": "Next",
     "detail.close": "Close",
+    "detail.backPortfolio": "Back to Portfolio",
+    "detail.allProjects": "All Projects",
+    "detail.continueExploring": "Continue Exploring",
 
     "contact.label": "// get in touch",
     "contact.title": "Let's Build Together",
@@ -410,6 +413,9 @@ const translations: Record<Locale, Record<string, string>> = {
     "detail.prevProject": "Dự án trước",
     "detail.nextProject": "Dự án tiếp",
     "detail.close": "Đóng",
+    "detail.backPortfolio": "Quay lại Portfolio",
+    "detail.allProjects": "Tất cả dự án",
+    "detail.continueExploring": "Khám phá dự án khác",
 
     "contact.label": "// kết nối",
     "contact.title": "Liên hệ & Hợp tác",
