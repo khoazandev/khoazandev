@@ -908,6 +908,16 @@ body::before {
 [data-theme="light"] .project-action-btn.primary:hover {
   color: #fff;
 }
+.project-action-btn.is-private {
+  cursor: default;
+  color: var(--text-secondary);
+  opacity: 0.82;
+}
+.project-action-btn.is-private:hover {
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+  transform: none;
+}
 
 .projects-grid .project-banner {
   padding: 20px 24px 18px;

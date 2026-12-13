@@ -50,7 +50,7 @@ export interface ProjectDetail {
   searchSubtitle: LocalizedText;
   accent: string;
   preview?: string;
-  github: string;
+  github?: string;
   live?: string;
   release?: string;
   metrics: ProjectMetric[];
@@ -563,7 +563,6 @@ npm run dev`,
       vi: "Next.js 16 · FastAPI · LiveKit WebRTC · Live RAG · Hiệu ứng Camera",
     },
     accent: "linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(16, 185, 129, 0.08))",
-    github: "https://github.com/khoazandev/Axiom-meeting-protocol",
     metrics: [
       { value: "Next 16 + FastAPI", label: { en: "Modern Async Stack", vi: "Kiến trúc Async hiện đại" } },
       { value: "LiveKit WebRTC", label: { en: "Camera Blur & Virtual BG", vi: "Làm mờ & Nền ảo Camera" } },
@@ -669,11 +668,14 @@ npm run dev`,
     ],
     commands: [
       {
-        title: { en: "1. Clone & Install Backend + Frontend", vi: "1. Clone & Cài đặt Backend + Frontend" },
-        code: `git clone https://github.com/khoazandev/Axiom-meeting-protocol.git
-cd Axiom-meeting-protocol
+        title: { en: "1. Install Backend & Frontend Dependencies", vi: "1. Cài đặt Backend & Frontend" },
+        code: `# Private repository — run inside your local project checkout
 uv sync --all-extras
 cd src/frontend && npm ci && cd ../..`,
+        note: {
+          en: "Source repository is private; architecture walkthrough and live demo are available on request.",
+          vi: "Kho mã nguồn ở chế độ riêng tư; có thể trình diễn trực tiếp kiến trúc và demo khi trao đổi.",
+        },
       },
       {
         title: { en: "2. Run Alembic Migrations & Start Servers", vi: "2. Chạy Migration & Khởi động Server" },
@@ -733,7 +735,7 @@ cd src/frontend && npm run dev`,
   },
   {
     slug: "interviewbridge-ai",
-    title: "InterviewBridge AI – Bilingual Copilot",
+    title: "InterviewBridge AI – Mock Interview Practice",
     featured: false,
     category: {
       en: "Desktop App · CLI · Agent Skill",
@@ -748,21 +750,21 @@ cd src/frontend && npm run dev`,
       vi: "Tác giả & AI Engineer · 11/2026",
     },
     tagline: {
-      en: "Open-source real-time bilingual (EN → VI) AI interview assistant, desktop app, npx CLI, and Agent Skill strictly grounded in your CV + JD.",
-      vi: "Trợ lý phỏng vấn song ngữ Anh → Việt thời gian thực gồm app Windows, npx CLI và Agent Skill bám sát 100% CV + JD ứng viên.",
+      en: "Bilingual (EN → VI) AI mock interview practice tool with CV + JD-tailored questions, real-time captions/translation, and B1–B2 speaking prompts.",
+      vi: "Công cụ luyện phỏng vấn song ngữ Anh → Việt với AI: câu hỏi bám sát CV + JD, phụ đề/dịch thời gian thực và gợi ý câu trả lời B1–B2 để tập nói.",
     },
     cardDesc: {
-      en: "Real-time bilingual (EN → VI) AI interview copilot, Electron desktop app, npx CLI & Agent Skill grounded in candidate CV + JD.",
-      vi: "Trợ lý phỏng vấn song ngữ (EN → VI) gồm app desktop Electron, npx CLI & Agent Skill bám sát CV + JD với dịch GPU offline.",
+      en: "Bilingual (EN → VI) AI mock interview practice app (Electron, npx CLI & Agent Skill) with CV + JD questions, offline GPU captions/translation, and B1–B2 speaking drills.",
+      vi: "Công cụ luyện phỏng vấn song ngữ (EN → VI) với AI (app Electron, npx CLI & Agent Skill): câu hỏi bám theo CV + JD, phụ đề/dịch GPU offline và gợi ý B1–B2 để tập nói.",
     },
     cardHighlights: [
       {
-        en: "Offline GPU CTranslate2 (faster-whisper + NLLB-200) & VAD",
-        vi: "GPU CTranslate2 offline (faster-whisper + NLLB-200) & VAD",
+        en: "Offline GPU CTranslate2 (faster-whisper + NLLB-200) real-time EN → VI captions",
+        vi: "Phụ đề & dịch EN → VI thời gian thực bằng GPU CTranslate2 offline (faster-whisper + NLLB-200)",
       },
       {
-        en: "0ms 31-intent HR playbook & CV/JD-grounded B1 responses",
-        vi: "Playbook 31 tình huống HR 0ms & gợi ý B1 bám sát CV/JD",
+        en: "CV + JD practice questions, 31-topic HR drill bank & B1–B2 speaking prompts",
+        vi: "Câu hỏi luyện tập bám CV + JD, 31 chủ đề HR & gợi ý trả lời B1–B2 để tập nói",
       },
       {
         en: "Windows .exe installer (v1.0), npx CLI & Agent Skill",
@@ -771,50 +773,48 @@ cd src/frontend && npm run dev`,
     ],
     tech: ["Electron", "Node.js", "Python", "CTranslate2", "Gemini AI SDK", "llama.cpp"],
     searchTitle: {
-      en: "InterviewBridge AI – Bilingual Copilot",
-      vi: "InterviewBridge AI – Trợ lý Phỏng vấn Song ngữ",
+      en: "InterviewBridge AI – Mock Interview Practice",
+      vi: "InterviewBridge AI – Luyện Phỏng vấn Song ngữ AI",
     },
     searchSubtitle: {
-      en: "Electron · GPU CTranslate2 · Gemini AI SDK · npx CLI · v1.0.0",
-      vi: "Electron · GPU CTranslate2 · Gemini AI SDK · npx CLI · Phỏng vấn CV+JD · v1.0",
+      en: "Mock Interview Practice · Electron · GPU CTranslate2 · CLI · v1.0.0",
+      vi: "Luyện phỏng vấn CV+JD · Electron · GPU CTranslate2 · CLI · v1.0",
     },
     accent: "linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.12))",
-    github: "https://github.com/khoazandev/InterviewBridge-AI",
-    release: "https://github.com/khoazandev/InterviewBridge-AI/releases/latest",
     metrics: [
-      { value: "0ms Playbook", label: { en: "31 Instant HR Intents", vi: "Playbook 31 tình huống HR" } },
+      { value: "31 HR Drills", label: { en: "Instant CV+JD Practice Bank", vi: "31 chủ đề luyện tập CV+JD" } },
       { value: "GPU Offline", label: { en: "CTranslate2 + NLLB-200", vi: "CTranslate2 CUDA + NLLB-200" } },
       { value: "4 Installers", label: { en: ".exe · npx · PS1 · Source", vi: ".exe · npx · PS1 · Mã nguồn" } },
       { value: "v1.0.0", label: { en: "Windows 11 Ready", vi: "Đóng gói chuẩn Windows 11" } },
     ],
     problem: {
-      en: "Non-native candidates preparing for English HR and technical interviews often struggle with fast spoken accents and turning their own real CV/JD experience into concise spoken B1–B2 answers.",
-      vi: "Ứng viên Việt Nam khi luyện phỏng vấn tiếng Anh thường gặp khó ở tốc độ nghe hiểu trực tiếp và chuyển hóa kinh nghiệm trong CV thành câu trả lời B1–B2 tự nhiên, đúng trọng tâm JD.",
+      en: "Non-native developers preparing for English HR and technical interviews often struggle to follow fast spoken questions during mock practice and turn their real CV/JD experience into concise B1–B2 spoken answers.",
+      vi: "Lập trình viên Việt Nam khi luyện phỏng vấn tiếng Anh thường gặp khó trong việc nghe hiểu câu hỏi tốc độ cao và chuyển hóa kinh nghiệm thật trong CV thành câu trả lời B1–B2 ngắn gọn, đúng trọng tâm JD.",
     },
     solution: {
-      en: "Created a 4-way installable bilingual copilot pairing an offline GPU CTranslate2 pipeline (faster-whisper + idiom-aware NLLB-200) with a CV+JD Studio that grounds every 0ms playbook match and LLM reply strictly in candidate facts.",
-      vi: "Xây dựng trợ lý song ngữ kết hợp pipeline CTranslate2 chạy GPU offline (faster-whisper + NLLB-200) và CV + JD Studio đảm bảo mọi gợi ý (cả playbook 0ms lẫn LLM) bám sát dữ liệu thật trong hồ sơ.",
+      en: "Built a bilingual EN → VI AI mock interview practice suite (Electron desktop app, CLI & Agent Skill) pairing an offline GPU CTranslate2 real-time caption/translation pipeline (faster-whisper + idiom-aware NLLB-200) with a CV + JD Studio that tailors practice questions and B1–B2 speaking suggestions strictly to the learner's real background.",
+      vi: "Xây dựng bộ công cụ luyện phỏng vấn song ngữ EN → VI với AI (app Electron, CLI & Agent Skill), kết hợp pipeline GPU CTranslate2 chạy offline (faster-whisper + NLLB-200) để hiện phụ đề/dịch thời gian thực và CV + JD Studio tạo câu hỏi luyện tập cùng gợi ý trả lời B1–B2 bám sát hồ sơ thật.",
     },
     features: [
       {
-        title: { en: "Offline GPU Speech & Idiom Translation", vi: "Nghe & Dịch GPU CTranslate2 Offline" },
+        title: { en: "Real-Time Offline GPU Captions & Translation", vi: "Phụ đề & Dịch EN → VI GPU Offline Thời gian thực" },
         desc: {
-          en: "Local faster-whisper CUDA seeded with CV/JD initial_prompt keywords plus idiom-aware NLLB-200 EN → VI translation on 127.0.0.1:8989.",
-          vi: "Bắt chữ tiếng Anh bằng faster-whisper CUDA nạp sẵn từ khóa CV/JD và dịch thành ngữ phỏng vấn sang tiếng Việt hoàn toàn offline.",
+          en: "Local faster-whisper CUDA seeded with CV/JD initial_prompt keywords plus idiom-aware NLLB-200 EN → VI translation on 127.0.0.1:8989 for low-latency mock practice captions.",
+          vi: "Nhận diện giọng nói tiếng Anh bằng faster-whisper CUDA nạp sẵn từ khóa CV/JD và dịch thành ngữ sang tiếng Việt thời gian thực trên GPU offline để hỗ trợ nghe hiểu khi luyện tập.",
         },
       },
       {
-        title: { en: "CV + JD Studio & HR Quick Facts", vi: "CV + JD Studio & Thông tin HR" },
+        title: { en: "CV + JD Practice Studio & B1–B2 Prompts", vi: "CV + JD Studio & Gợi ý Tập nói B1–B2" },
         desc: {
-          en: "Imports .pdf, .docx, .txt, and .md files plus salary/notice-period quick facts to produce factual, non-fabricated B1–B2 talking points.",
-          vi: "Nạp trực tiếp file .pdf, .docx, .txt, .md cùng mức lương kỳ vọng/notice period để gợi ý 2–4 ý tiếng Anh B1 dễ nói, không bịa đặt.",
+          en: "Imports .pdf, .docx, .txt, and .md resumes/JDs plus HR quick facts to generate tailored mock questions and concise, factual B1–B2 talking points for speaking practice.",
+          vi: "Nạp trực tiếp file CV/JD (.pdf, .docx, .txt, .md) cùng thông tin HR để sinh câu hỏi luyện phỏng vấn bám sát vị trí và gợi ý 2–4 ý tiếng Anh B1–B2 dễ tập nói, không bịa đặt.",
         },
       },
       {
-        title: { en: "0ms 31-Intent Playbook + Hybrid AI", vi: "Playbook 31 tình huống 0ms + Hybrid AI" },
+        title: { en: "31-Topic HR Drill Bank + Hybrid AI Coach", vi: "Bộ 31 Chủ đề Luyện HR + Hybrid AI" },
         desc: {
-          en: "Instant 0ms CV playbook matches for common HR questions, backed by Google Gemini AI SDK, Groq, local Vulkan llama.cpp, or Ollama.",
-          vi: "Trả lời tức thì 0ms các câu HR phổ biến dựa trên CV, kết hợp Gemini AI, Groq, llama.cpp GPU Vulkan hoặc Ollama cục bộ.",
+          en: "Instant CV-grounded speaking templates across 31 common HR practice topics, backed by Google Gemini AI SDK, Groq, local Vulkan llama.cpp, or Ollama.",
+          vi: "Kho mẫu luyện nói bám sát CV cho 31 nhóm câu hỏi HR phổ biến (phản hồi tức thì), kết hợp Google Gemini AI SDK, Groq, llama.cpp GPU Vulkan hoặc Ollama cục bộ.",
         },
       },
       {
@@ -827,20 +827,20 @@ cd src/frontend && npm run dev`,
     ],
     architectureFlow: [
       {
-        node: "Loopback Audio + VAD",
-        detail: { en: "Windows System Audio Capture", vi: "Bắt âm thanh hệ thống & lọc khoảng lặng" },
+        node: "Practice Audio + VAD",
+        detail: { en: "Mock Session Audio & Voice Activity Detection", vi: "Âm thanh phiên luyện tập & lọc khoảng lặng VAD" },
       },
       {
         node: "GPU CTranslate2",
-        detail: { en: "faster-whisper CUDA + NLLB-200", vi: "Nhận diện & dịch EN→VI offline" },
+        detail: { en: "faster-whisper CUDA + NLLB-200", vi: "Phụ đề & dịch EN→VI offline" },
       },
       {
         node: "CV + JD Studio",
-        detail: { en: "Grounded Context & HR Facts", vi: "Ngữ cảnh CV + JD + HR Quick Facts" },
+        detail: { en: "Grounded Context & Mock Questions", vi: "Ngữ cảnh CV + JD & câu hỏi luyện tập" },
       },
       {
-        node: "0ms Playbook / AI",
-        detail: { en: "Gemini / llama.cpp → B1 Bullets", vi: "Gemini / llama.cpp → Gợi ý B1" },
+        node: "Drill Bank / Hybrid AI",
+        detail: { en: "Gemini / llama.cpp → B1–B2 Speaking Prompts", vi: "Gemini / llama.cpp → Gợi ý tập nói B1–B2" },
       },
     ],
     stack: [
@@ -848,35 +848,35 @@ cd src/frontend && npm run dev`,
         layer: { en: "Desktop & CLI", vi: "Desktop & CLI" },
         tech: "Electron 30 · Node.js · PowerShell · Electron Forge",
         reason: {
-          en: "Cross-process audio/LLM streaming with packaged Windows .exe setup and interactive npx control panel.",
-          vi: "Đóng gói bộ cài Windows .exe mượt mà kèm bảng điều khiển CLI chạy trực tiếp qua npx.",
+          en: "Cross-process audio/LLM streaming for mock practice sessions with packaged Windows .exe setup and interactive CLI control panel.",
+          vi: "Xử lý luồng âm thanh/LLM cho phiên luyện phỏng vấn, đóng gói bộ cài Windows .exe mượt mà kèm bảng điều khiển CLI tương tác.",
         },
       },
       {
         layer: { en: "Offline Speech AI", vi: "AI Giọng nói Offline" },
         tech: "Python · CTranslate2 · faster-whisper · NLLB-200",
         reason: {
-          en: "Sub-second bilingual subtitles running 100% locally on NVIDIA GPU with custom CV/JD vocabulary bias.",
-          vi: "Hiển thị phụ đề song ngữ tức thì 100% trên GPU cá nhân, nhận diện chuẩn thuật ngữ trong CV/JD.",
+          en: "Real-time bilingual EN → VI captions and translation running 100% locally on NVIDIA GPU with custom CV/JD vocabulary bias.",
+          vi: "Hiển thị phụ đề và bản dịch song ngữ EN → VI thời gian thực 100% trên GPU cá nhân, nhận diện chuẩn thuật ngữ trong CV/JD.",
         },
       },
       {
-        layer: { en: "Response Engine", vi: "Động cơ gợi ý" },
-        tech: "Google Gemini AI SDK · llama.cpp (Vulkan) · Ollama · Playbook",
+        layer: { en: "Practice AI Engine", vi: "Động cơ AI Luyện tập" },
+        tech: "Google Gemini AI SDK · llama.cpp (Vulkan) · Ollama · Drill Bank",
         reason: {
-          en: "Flexible cloud-or-local inference backed by strict fragment guards and zero-latency HR playbook rules.",
-          vi: "Linh hoạt chuyển đổi giữa Gemini/Groq và mô hình nội bộ llama.cpp/Ollama, tránh ngắt câu lỗi.",
+          en: "Flexible cloud-or-local inference generating CV+JD-tailored practice questions, B1–B2 speaking hints, and clean turn detection.",
+          vi: "Linh hoạt chuyển đổi giữa Gemini/Groq và mô hình nội bộ llama.cpp/Ollama để sinh câu hỏi luyện tập theo CV/JD và gợi ý tập nói B1–B2.",
         },
       },
     ],
     engineeringHighlights: [
       {
-        en: "Built offline .docx/.txt/.md parsing directly inside the packaged Electron .exe without requiring a Python runtime.",
-        vi: "Tích hợp bộ đọc file .docx/.txt/.md thuần JS ngay bên trong file .exe không phụ thuộc Python.",
+        en: "Built offline .docx/.txt/.md CV & JD parsing directly inside the packaged Electron .exe without requiring a Python runtime.",
+        vi: "Tích hợp bộ đọc file CV/JD (.docx/.txt/.md) thuần JS ngay bên trong file .exe không phụ thuộc Python.",
       },
       {
-        en: "Expanded a 31-intent HR playbook with reply-back follow-up prompts, 8192 context window, and speech-fragment guards.",
-        vi: "Xây dựng playbook 31 nhóm câu hỏi HR kèm câu hỏi ngược lại nhà tuyển dụng và bộ lọc chống cắt vụn câu.",
+        en: "Structured a 31-topic HR mock-interview drill bank with follow-up question practice, an 8192 context window, and speech-fragment guards.",
+        vi: "Xây dựng bộ 31 chủ đề luyện phỏng vấn HR kèm luyện đặt câu hỏi ngược, cửa sổ ngữ cảnh 8192 và bộ lọc chống cắt vụn câu nói.",
       },
     ],
     prerequisites: [
@@ -886,36 +886,35 @@ cd src/frontend && npm run dev`,
     ],
     commands: [
       {
-        title: { en: "Option A: Interactive npx CLI & Context Sync", vi: "Cách A: Dùng bảng điều khiển npx CLI & nạp CV+JD" },
-        code: `npx github:khoazandev/InterviewBridge-AI
-npx github:khoazandev/InterviewBridge-AI skill
-npx github:khoazandev/InterviewBridge-AI context --cv cv.docx --jd jd.md --role "Frontend @ Acme"`,
+        title: { en: "Option A: Interactive CLI & Context Sync", vi: "Cách A: Dùng bảng điều khiển CLI & nạp CV+JD" },
+        code: `# Private repository — run from a local checkout or packaged CLI
+interviewbridge
+interviewbridge skill
+interviewbridge context --cv cv.docx --jd jd.md --role "Frontend @ Acme"`,
+        note: {
+          en: "Source repository and installer builds are private; architecture walkthrough and demo are available on request.",
+          vi: "Kho mã nguồn và bộ cài đặt ở chế độ riêng tư; có thể trình diễn trực tiếp khi trao đổi.",
+        },
       },
       {
-        title: { en: "Option B: 1-Line Windows 11 PowerShell Setup", vi: "Cách B: Cài đặt 1 dòng trên Windows 11 PowerShell" },
-        code: `irm https://raw.githubusercontent.com/khoazandev/InterviewBridge-AI/main/install.ps1 | iex`,
-      },
-      {
-        title: { en: "Option C: Run from Source", vi: "Cách C: Chạy trực tiếp từ mã nguồn" },
-        code: `git clone https://github.com/khoazandev/InterviewBridge-AI.git
-cd InterviewBridge-AI
-.\\setup.ps1
+        title: { en: "Option B: Run from Local Source", vi: "Cách B: Chạy trực tiếp từ thư mục mã nguồn" },
+        code: `.\\setup.ps1
 .\\start.bat`,
       },
     ],
     walkthrough: [
       {
-        title: { en: "Install via npx, PowerShell, or Release .exe", vi: "Cài đặt qua npx, PowerShell hoặc file .exe" },
+        title: { en: "Install via Packaged .exe or Local CLI", vi: "Cài đặt qua file .exe hoặc CLI nội bộ" },
         desc: {
-          en: "Download InterviewBridge-AI-Setup.exe from GitHub Releases v1.0.0 or run the npx / PowerShell installer.",
-          vi: "Tải InterviewBridge-AI-Setup.exe tại mục Releases v1.0.0 hoặc chạy lệnh cài tự động qua npx/PowerShell.",
+          en: "Run the packaged Windows InterviewBridge-AI-Setup.exe installer or launch the CLI from a local workspace (private repository).",
+          vi: "Chạy bộ cài Windows InterviewBridge-AI-Setup.exe hoặc khởi chạy CLI từ thư mục mã nguồn (kho mã riêng tư).",
         },
       },
       {
-        title: { en: "Load CV, JD & HR Quick Facts", vi: "Nạp CV, JD & Thông tin HR nhanh" },
+        title: { en: "Load CV, JD & Practice Target", vi: "Nạp CV, JD & Mục tiêu Luyện tập" },
         desc: {
-          en: "Open CV + JD Studio, choose HR Screening or Technical Interview mode, enter expected salary/notice period, and import your CV + JD.",
-          vi: "Mở CV + JD Studio, chọn chế độ HR Screening hoặc Technical, điền lương kỳ vọng/notice period rồi import file CV + JD.",
+          en: "Open CV + JD Studio, choose HR Screening or Technical Mock mode, enter your target role and HR quick facts, and import your CV + JD.",
+          vi: "Mở CV + JD Studio, chọn chế độ luyện HR Screening hoặc Technical Mock, nhập vị trí mục tiêu/thông tin HR rồi import file CV + JD.",
         },
       },
       {
@@ -926,17 +925,17 @@ cd InterviewBridge-AI
         },
       },
       {
-        title: { en: "Practice with Rolling EN → VI Captions", vi: "Luyện tập với phụ đề song ngữ trực tiếp" },
+        title: { en: "Rehearse with Real-Time EN → VI Captions & B1–B2 Prompts", vi: "Luyện tập với Phụ đề EN → VI & Gợi ý B1–B2" },
         desc: {
-          en: "Monitor live EN transcripts + Vietnamese translation alongside concise B1–B2 bullet prompts anchored to your resume.",
-          vi: "Theo dõi câu hỏi tiếng Anh kèm bản dịch tiếng Việt tức thì và 2–4 gạch đầu dòng trả lời chuẩn xác theo CV.",
+          en: "Practice answering CV + JD-tailored mock questions with real-time EN → VI captions/translation and concise B1–B2 speaking suggestions anchored to your resume.",
+          vi: "Tập trả lời các câu hỏi luyện phỏng vấn bám theo CV + JD cùng phụ đề/dịch EN → VI thời gian thực và 2–4 gợi ý nói tiếng Anh B1–B2 bám sát hồ sơ.",
         },
       },
     ],
     tips: [
       {
-        en: "Enable Windows 11 Live Captions once with Win + Ctrl + L (English US) for effortless subtitle synchronization.",
-        vi: "Bấm Win + Ctrl + L một lần để tải gói English (US) cho Windows 11 Live Captions khi dùng kèm bộ phụ đề.",
+        en: "Enable Windows 11 Live Captions once with Win + Ctrl + L (English US) when practicing listening comprehension with mock audio.",
+        vi: "Bấm Win + Ctrl + L một lần để tải gói English (US) cho Windows 11 Live Captions khi luyện nghe câu hỏi phỏng vấn mẫu.",
       },
       {
         en: "Importing .docx, .txt, or .md files runs 100% offline inside the .exe with zero Python setup needed.",

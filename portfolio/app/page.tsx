@@ -11,6 +11,7 @@ import {
   FiDownload,
   FiExternalLink,
   FiGithub,
+  FiLock,
   FiLinkedin,
   FiMail,
   FiPhone,
@@ -573,9 +574,9 @@ function Projects() {
         <div className={`project-card${p.featured ? " project-card-featured" : ""}`}>
           {p.preview && (
             <a
-              href={p.live || p.github}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={p.live || p.github || `#projects`}
+              target={p.live || p.github ? "_blank" : undefined}
+              rel={p.live || p.github ? "noopener noreferrer" : undefined}
               className="project-preview-wrap"
               aria-label={p.title}
             >
@@ -584,7 +585,7 @@ function Projects() {
                 <span className="browser-dot yellow" />
                 <span className="browser-dot green" />
                 <span className="browser-url">
-                  {(p.live || p.github).replace(/^https?:\/\//, "")}
+                  {(p.live || p.github || `khoa.dev/projects/${p.slug}`).replace(/^https?:\/\//, "")}
                 </span>
               </div>
               <div className="project-preview-img-box">
@@ -662,15 +663,22 @@ function Projects() {
                   {t("projects.releaseShort")}
                 </a>
               )}
-              <a
-                href={p.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-action-btn"
-              >
-                <FiGithub size={15} />
-                {p.release ? t("projects.codeShort") : t("projects.sourceCode")}
-              </a>
+              {p.github ? (
+                <a
+                  href={p.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-action-btn"
+                >
+                  <FiGithub size={15} />
+                  {p.release ? t("projects.codeShort") : t("projects.sourceCode")}
+                </a>
+              ) : (
+                <span className="project-action-btn is-private">
+                  <FiLock size={14} />
+                  {t("projects.privateRepo")}
+                </span>
+              )}
             </div>
           </div>
         </div>

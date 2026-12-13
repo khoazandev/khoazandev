@@ -174,7 +174,17 @@ test("project single source of truth has complete data, valid assets, and workin
     assert.ok(p.searchTitle.en && p.searchTitle.vi, `missing searchTitle for ${p.slug}`);
     assert.ok(p.searchSubtitle.en && p.searchSubtitle.vi, `missing searchSubtitle for ${p.slug}`);
     assert.ok(p.tech.length > 0, `missing tech tags for ${p.slug}`);
-    assert.match(p.github, /^https:\/\/github\.com\//);
+    const privateRepoPattern = /github\.com\/khoazandev\/(?:InterviewBridge-AI|Axiom-meeting-protocol|carrers-go)\b|raw\.githubusercontent\.com\/khoazandev\/(?:InterviewBridge-AI|Axiom-meeting-protocol|carrers-go)\b|github:khoazandev\/(?:InterviewBridge-AI|Axiom-meeting-protocol|carrers-go)\b/i;
+    if (p.github !== undefined) {
+      assert.match(p.github, /^https:\/\/github\.com\//);
+      assert.doesNotMatch(p.github, privateRepoPattern, `private repo linked in ${p.slug}`);
+    }
+    if (p.release !== undefined) {
+      assert.doesNotMatch(p.release, privateRepoPattern, `private release linked in ${p.slug}`);
+    }
+    for (const cmd of p.commands) {
+      assert.doesNotMatch(cmd.code, privateRepoPattern, `private repo URL in command for ${p.slug}`);
+    }
     if (p.preview) {
       const relAsset = p.preview.replace(/^\/khoazandev\//, "");
       assert.ok(
@@ -194,6 +204,29 @@ test("project single source of truth has complete data, valid assets, and workin
       `filter tech ${tech} matches 0 projects`,
     );
   }
+});
+
+test("InterviewBridge AI is positioned as a mock interview practice tool with private repo status", () => {
+  const ib = projectsMod.getProjectDetail("interviewbridge-ai");
+  assert.ok(ib, "missing interviewbridge-ai project");
+  assert.equal(ib.github, undefined);
+  assert.equal(ib.release, undefined);
+
+  const bannedPattern = /\b(?:copilot|stealth|undetectable|invisible|overlay|during live interviews?|real-time (?:bilingual )?(?:\(en → vi\) )?(?:ai )?interview assistant)\b|trợ lý phỏng vấn|phỏng vấn thật|lớp phủ/i;
+  const serializedProject = JSON.stringify(ib);
+  assert.doesNotMatch(serializedProject, bannedPattern);
+  assert.match(serializedProject, /mock interview|luyện phỏng vấn/i);
+
+  const readmeLine = fs
+    .readFileSync(path.join(REPO_ROOT, "README.md"), "utf8")
+    .split(/\r?\n/)
+    .find((line) => /InterviewBridge/i.test(line));
+  assert.ok(readmeLine, "missing InterviewBridge line in root README.md");
+  assert.doesNotMatch(readmeLine, bannedPattern);
+  assert.match(readmeLine, /mock[- ]interview|practice/i);
+
+  assert.doesNotMatch(i18nMod.translations.en["chat.a.projects"], bannedPattern);
+  assert.doesNotMatch(i18nMod.translations.vi["chat.a.projects"], bannedPattern);
 });
 
 test("root and per-project static metadata builder produces valid OpenGraph/Twitter tags", () => {

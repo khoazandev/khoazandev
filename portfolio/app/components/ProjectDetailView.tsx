@@ -9,6 +9,7 @@ import {
   FiArrowRight,
   FiExternalLink,
   FiGithub,
+  FiLock,
   FiDownload,
   FiCopy,
   FiCheck,
@@ -165,15 +166,22 @@ export default function ProjectDetailView({ slug }: { slug: string }) {
                 {t("projects.release")}
               </a>
             )}
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="project-action-btn"
-            >
-              <FiGithub size={15} />
-              {t("projects.sourceCode")}
-            </a>
+            {project.github ? (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-action-btn"
+              >
+                <FiGithub size={15} />
+                {t("projects.sourceCode")}
+              </a>
+            ) : (
+              <span className="project-action-btn is-private">
+                <FiLock size={14} />
+                {t("projects.privateRepo")}
+              </span>
+            )}
             <button type="button" className="project-action-btn" onClick={handleCopyShare}>
               {copiedShare ? <FiCheck size={15} /> : <FiShare2 size={15} />}
               {copiedShare ? t("detail.linkCopied") : t("detail.shareLink")}
@@ -198,7 +206,7 @@ export default function ProjectDetailView({ slug }: { slug: string }) {
               <span className="browser-dot yellow" />
               <span className="browser-dot green" />
               <span className="browser-url">
-                {(project.live || project.github).replace(/^https?:\/\//, "")}
+                {(project.live || project.github || `khoa.dev/projects/${project.slug}`).replace(/^https?:\/\//, "")}
               </span>
             </div>
             <div className="detail-preview-img-wrap detail-preview-img-tall">

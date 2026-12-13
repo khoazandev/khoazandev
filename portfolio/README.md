@@ -1,109 +1,136 @@
 # Khoa.dev Portfolio
 
-Personal portfolio website for **Lê Văn Khoa**, built with **Next.js 16**, **React 19**, **TypeScript**, and **Framer Motion**. The site is configured as a fully static export (`11` prerendered pages) deployed to GitHub Pages.
+Static-exported, bilingual (`EN`/`VI`) developer portfolio and engineering case-study site for **Lê Văn Khoa** (`khoazandev`), built with Next.js 16 App Router, React 19, TypeScript, and Framer Motion.
 
-## Features
+[![Deploy Next.js site to Pages](https://github.com/khoazandev/khoazandev/actions/workflows/nextjs.yml/badge.svg)](https://github.com/khoazandev/khoazandev/actions/workflows/nextjs.yml)
+![Next.js 16](https://img.shields.io/badge/Next.js-16.5-000000?logo=nextdotjs&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19.2-20232A?logo=react&logoColor=61DAFB)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 
-- Responsive portfolio landing page with hero, career timeline, filterable projects, skills, education & awards, and contact sections.
-- **Dedicated Project Case Study Pages** (`/projects/[slug]`) for all 8 projects featuring Overview (Challenge vs. Solution, KPI Metrics, Key Capabilities), Architecture (System Data Flow, Tech Stack & Rationale), and copy-ready Setup & Usage Guides.
-- Bilingual **English / Vietnamese (`EN` / `VI`)** toggle persisted in `localStorage`.
-- **Dark / Light** theme toggle persisted in `localStorage`.
-- Bilingual `Ctrl/⌘ + K` command search overlay linking directly to sections and project case study pages.
-- Floating local assistant widget with quick Q&A chips and keyword matching.
-- Custom OpenGraph / Twitter Card preview (`public/og-image.png`) and branded SVG favicon (`public/favicon.svg`).
-- Static export deployment through GitHub Actions and GitHub Pages.
+## Live Demo
 
-## Tech Stack
+- **Production (GitHub Pages):** [https://khoazandev.github.io/khoazandev/](https://khoazandev.github.io/khoazandev/)
 
-- **Framework:** Next.js 16 App Router (`output: "export"`)
-- **Runtime:** React 19
-- **Language:** TypeScript 5
-- **Animation:** Framer Motion 12
-- **Icons:** React Icons
-- **Deployment:** GitHub Pages
+## Preview
 
-## Getting Started
+![Portfolio OpenGraph preview](./public/og-image.png)
 
-Install dependencies:
+<!-- TODO: add full-page desktop/mobile screenshots of the homepage and a /projects/<slug> case study -->
 
-```bash
-npm ci
+## Key Features
+
+- **Portfolio Landing Page (`app/page.tsx`):** Hero, work experience timeline, tech-filterable projects grid (`PROJECT_FILTER_TECHS`), skills matrix, education & awards, and a client-side `mailto:` contact section.
+- **Static Case-Study Pages (`app/projects/[slug]/page.tsx`):** Dedicated SSG pages (`dynamicParams = false`) for 8 projects with Overview (Challenge/Solution, KPI metrics, capabilities), Architecture (data flow, tech stack & rationale, engineering highlights), and copyable Setup & Walkthrough sections. Public repos link to GitHub; private repos display a non-linked **Private Repository** badge.
+- **Bilingual `EN` / `VI` & Dark / Light Theme:** Persisted via `localStorage` with cross-tab synchronization (`useSyncExternalStore`) and safe in-memory fallback when storage is restricted.
+- **Interactive Navigation & UX:** Bilingual `Ctrl/⌘ + K` command search (`SearchOverlay.tsx`), floating local Q&A widget (`LiveChat.tsx`), reduced-motion-aware session-once preloader (`Preloader.tsx`), canvas `ParticleField`, `TiltCard`, and pointer-fine `CustomCursor`.
+- **Per-Route Social Metadata:** Root and per-project OpenGraph / Twitter Card tags generated statically from `app/lib/metadata.ts`.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph Data["Single Source of Truth"]
+        PD["app/data/projectDetails.ts<br/>8 Projects · Filters · Slugs"]
+        I18N["app/i18n.ts<br/>EN / VI Dictionary"]
+        META["app/lib/metadata.ts<br/>Root & Per-Project OG/Twitter"]
+    end
+
+    subgraph App["Next.js 16 App Router (output: 'export', basePath: '/khoazandev')"]
+        LAYOUT["app/layout.tsx<br/>THEME_INIT_SCRIPT · ThemeProvider · LocaleProvider"]
+        HOME["app/page.tsx<br/>Landing · Filterable Projects · SearchOverlay · LiveChat"]
+        SLUG["app/projects/[slug]/page.tsx<br/>generateStaticParams · ProjectDetailView"]
+    end
+
+    subgraph CICD["GitHub Actions (.github/workflows/nextjs.yml)"]
+        VERIFY["build job (contents:read, pages:read)<br/>npm ci → lint → node:test → next build"]
+        OUT["portfolio/out/ static artifact"]
+        DEPLOY["deploy job (pages:write, id-token:write)<br/>GitHub Pages"]
+    end
+
+    PD --> HOME
+    PD --> SLUG
+    PD --> META
+    I18N --> LAYOUT
+    META --> LAYOUT
+    META --> SLUG
+    LAYOUT --> HOME
+    LAYOUT --> SLUG
+    App --> VERIFY --> OUT --> DEPLOY
 ```
 
-Run the development server:
-
-```bash
-npm run dev
-```
-
-Open:
-
-```text
-http://localhost:3000/khoazandev
-```
-
-## Available Scripts
-
-```bash
-npm run dev     # Start the local development server
-npm run build   # Build and export the static site (11 pages)
-npm run lint    # Run ESLint
-```
-
-After `npm run build`, the exported static files are written to `out/`.
-
-## Project Structure
+### Directory Layout
 
 ```text
 portfolio/
 ├── app/
 │   ├── components/
 │   │   ├── CustomCursor.tsx       # Pointer-fine interactive cursor
-│   │   ├── LiveChat.tsx           # Quick Q&A portfolio widget
-│   │   ├── ParticleField.tsx      # Canvas particle background
-│   │   ├── Preloader.tsx          # Initial load reveal
+│   │   ├── LiveChat.tsx           # Local quick Q&A portfolio widget
+│   │   ├── LocaleProvider.tsx     # EN/VI external store + <html lang> sync
+│   │   ├── ParticleField.tsx      # Canvas background particles
+│   │   ├── Preloader.tsx          # Reduced-motion & session-once intro
 │   │   ├── ProjectDetailView.tsx  # Full-page case study layout
-│   │   ├── SearchOverlay.tsx      # Bilingual Cmd/Ctrl+K search
-│   │   ├── ThemeProvider.tsx      # Persistent dark/light theme
-│   │   └── TiltCard.tsx           # 3D tilt hover wrapper
+│   │   ├── SearchOverlay.tsx      # Bilingual Cmd/Ctrl+K command palette
+│   │   ├── ThemeProvider.tsx      # Dark/Light external store + meta theme-color
+│   │   └── TiltCard.tsx           # 3D hover tilt container
 │   ├── data/
-│   │   └── projectDetails.ts      # Bilingual case studies for 8 projects
-│   ├── projects/[slug]/
-│   │   └── page.tsx               # SSG route for /projects/<slug>
-│   ├── globals.css                # Global styles and theme tokens
-│   ├── i18n.ts                    # EN/VI translation dictionary
-│   ├── layout.tsx                 # Root layout, OG metadata & locale store
-│   └── page.tsx                   # Main portfolio landing page
-├── public/
-│   ├── avatar.jpg
-│   ├── CV_LeVanKhoa.pdf           # English CV
-│   ├── CV_LeVanKhoa_VI.pdf        # Vietnamese CV
-│   ├── favicon.svg                # Branded site icon
-│   ├── og-image.png               # 1200x630 OpenGraph social card
-│   ├── project-ielts.png
-│   └── project-smarthire.png
-├── next.config.ts                 # Static export and GitHub Pages config
+│   │   └── projectDetails.ts      # Single source of truth for all 8 projects
+│   ├── lib/
+│   │   ├── metadata.ts            # Static OG/Twitter metadata builders
+│   │   ├── preloader.ts           # Preloader display & session gating logic
+│   │   └── theme.ts               # Theme parser & inline head FOUC script
+│   ├── projects/[slug]/page.tsx   # SSG route (generateStaticParams)
+│   ├── globals.css                # Theme tokens and responsive styles
+│   ├── i18n.ts                    # EN/VI translations and context hook
+│   ├── layout.tsx                 # Root layout, fonts, head scripts & providers
+│   └── page.tsx                   # Main portfolio page
+├── public/                        # Static images, SVG favicon & EN/VI PDF CVs
+├── tests/
+│   └── portfolio.test.mjs         # Built-in node:test unit & security suite
+├── eslint.config.mjs              # ESLint 9 + eslint-config-next rules
+├── next.config.ts                 # Static export & /khoazandev basePath
 └── package.json
 ```
 
-## Deployment
+## Tech Stack
 
-The app is configured for static export:
+- **Framework & Runtime:** Next.js `16.5.1` (App Router, `output: "export"`), React `19.2.3`, TypeScript `5`
+- **UI & Animation:** Framer Motion `12.37.0`, `react-icons` `5.6.0`, custom CSS tokens (`app/globals.css`), `next/font/google` (`Space_Grotesk`, `JetBrains_Mono`)
+- **Quality & Testing:** ESLint `9` (`eslint-config-next/core-web-vitals` & `typescript`), Node.js built-in `node:test` + `typescript` transpiler
+- **CI/CD & Hosting:** GitHub Actions (Node 22), Dependabot (`.github/dependabot.yml`), GitHub Pages
 
-```ts
-const nextConfig: NextConfig = {
-  output: "export",
-  basePath: "/khoazandev",
-  images: {
-    unoptimized: true,
-  },
-};
+## Technical Highlights & Trade-offs
+
+1. **Zero-FOUC Theme Hydration & Storage-Safe External Stores:** `app/lib/theme.ts` injects a synchronous inline script (`THEME_INIT_SCRIPT`) in `<head>` before React hydrates so light-mode visitors never see a dark flash; `ThemeProvider` and `LocaleProvider` use React 19 `useSyncExternalStore` with `try/catch` in-memory fallbacks so private/sandboxed browsers never crash on blocked `localStorage`.
+2. **Single Source of Truth for Static Export:** Project cards, tech-filter pills, `Cmd/Ctrl+K` search results, `/projects/[slug]` SSG pages, and per-project OpenGraph tags all read from `app/data/projectDetails.ts` (`dynamicParams = false`), preventing data drift between landing and detail views and avoiding any backend runtime.
+3. **Motion & Repeat-Visit Restraint:** `app/lib/preloader.ts` automatically bypasses the 320 ms preloader when `prefers-reduced-motion` is enabled or after the first load in a browser session (`sessionStorage`), preserving fast back-navigation between case studies and the homepage.
+4. **Hardened CI/CD Supply Chain & Least Privilege:** Both `.github/workflows/nextjs.yml` and `.github/workflows/readme-stats.yml` pin every remote GitHub Action to a full 40-character commit SHA, declare top-level `permissions: {}`, isolate read-only `build`/`generate` jobs from write-scoped `deploy`/`commit` jobs, and validate generated profile SVGs against XSS payloads (`<script`, `onload=`, `javascript:`, `<foreignObject`, `on*=`) before committing.
+5. **Zero-Dependency Test Harness:** `tests/portfolio.test.mjs` runs directly on Node's built-in `node:test` + `node:vm` + the project's `typescript` compiler to verify inline FOUC script execution, preloader gating, project data & private-repo link hygiene, 100% EN/VI i18n parity, profile SVG safety, and CI workflow hardening without adding a separate test framework.
+
+## Local Development
+
+No environment variables or backend services are required (the site exports statically and contact actions use `mailto:`).
+
+```bash
+cd portfolio
+npm ci
+npm run dev
 ```
 
-On pushes to `main`, `../.github/workflows/nextjs.yml` installs dependencies, builds the app from the `portfolio/` directory, uploads `portfolio/out`, and deploys it to GitHub Pages.
+Open [http://localhost:3000/khoazandev](http://localhost:3000/khoazandev) (configured via `basePath: "/khoazandev"` in `next.config.ts`).
 
-## Notes
+To produce the static export in `portfolio/out/`:
 
-- Public asset references include the `/khoazandev` base path for GitHub Pages.
-- Internal navigation uses `next/link` without prefixing `/khoazandev` manually (handled by `basePath`).
-- Contact messages are sent through a `mailto:` link, so no backend service is required.
+```bash
+npm run build
+```
+
+## Testing & Quality
+
+Run all checks from `portfolio/`:
+
+```bash
+npm run lint   # ESLint (Core Web Vitals + TypeScript rules)
+npm test       # Node test suite (tests/portfolio.test.mjs)
+npm run build  # TypeScript check + Next.js static export
+```

@@ -119,6 +119,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     "projects.details": "Case Study",
     "projects.codeShort": "Code",
     "projects.sourceCode": "Source Code",
+    "projects.privateRepo": "Private Repository",
 
     "detail.tab.overview": "Overview & Features",
     "detail.tab.architecture": "Architecture & Tech",
@@ -173,7 +174,7 @@ export const translations: Record<Locale, Record<string, string>> = {
       "React.js, Next.js, TypeScript, TailwindCSS, Redux Toolkit, Zustand, React Hook Form, Zod, Axios, RESTful APIs, Figma (pixel-perfect slicing), Vitest, and Google Gemini AI SDK.",
     "chat.q.projects": "Top Projects?",
     "chat.a.projects":
-      "Flagships: 1) SmartHire (Next.js + TS + Zustand Kanban & CV Builder) & 2) IELTS_WEB (React + Vite + Gemini AI SDK). Recent builds: Axiom (Next.js 16 + LiveKit WebRTC + Live RAG), InterviewBridge AI (Electron + GPU CTranslate2 + npx CLI), Multi Agent CLI (Rust + WSL Herdr), and WordPress Agent Skills.",
+      "Flagships: 1) SmartHire (Next.js + TS + Zustand Kanban & CV Builder) & 2) IELTS_WEB (React + Vite + Gemini AI SDK). Recent builds: Axiom (Next.js 16 + LiveKit WebRTC + Live RAG), InterviewBridge AI (EN → VI AI mock interview practice app — Electron + offline GPU CTranslate2 + CLI), Multi Agent CLI (Rust + WSL Herdr), and WordPress Agent Skills.",
     "chat.q.contact": "Contact & CV?",
     "chat.a.contact":
       "Email: levankhoa2004@gmail.com · Phone: 0766 772 215 · LinkedIn: linkedin.com/in/khoazandev.",
@@ -295,6 +296,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     "projects.details": "Chi tiết",
     "projects.codeShort": "Mã nguồn",
     "projects.sourceCode": "Mã nguồn",
+    "projects.privateRepo": "Kho mã riêng tư",
 
     "detail.tab.overview": "Tổng quan & Tính năng",
     "detail.tab.architecture": "Kiến trúc & Kỹ thuật",
@@ -349,7 +351,7 @@ export const translations: Record<Locale, Record<string, string>> = {
       "React.js, Next.js, TypeScript, TailwindCSS, Redux Toolkit, Zustand, React Hook Form, Zod, Axios, RESTful API, Figma (chuyển đổi pixel-perfect), Vitest, Google Gemini AI SDK và SEO On-page.",
     "chat.q.projects": "Dự án nổi bật?",
     "chat.a.projects":
-      "Dự án trọng điểm: 1) SmartHire (Next.js + TS + Zustand Kanban & CV Builder) & 2) IELTS_WEB (React + Vite + Gemini AI SDK). Dự án mới: Axiom (Next.js 16 + LiveKit WebRTC + Live RAG), InterviewBridge AI (Electron + GPU CTranslate2 + npx CLI), Multi Agent CLI (Rust + WSL Herdr) & WordPress Agent Skills.",
+      "Dự án trọng điểm: 1) SmartHire (Next.js + TS + Zustand Kanban & CV Builder) & 2) IELTS_WEB (React + Vite + Gemini AI SDK). Dự án mới: Axiom (Next.js 16 + LiveKit WebRTC + Live RAG), InterviewBridge AI (công cụ luyện phỏng vấn song ngữ EN → VI với AI — Electron + GPU CTranslate2 offline + CLI), Multi Agent CLI (Rust + WSL Herdr) & WordPress Agent Skills.",
     "chat.q.contact": "Liên hệ & Tải CV?",
     "chat.a.contact":
       "Email: levankhoa2004@gmail.com · SĐT: 0766 772 215 · LinkedIn: linkedin.com/in/khoazandev.",
