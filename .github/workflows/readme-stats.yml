@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
 
       - name: Generate stats card
-        uses: readme-tools/github-readme-stats-action@d82657a0e215a28ec48bfc9b3987999a279f93be # v1.2.0
+        uses: readme-tools/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
           options: ${{ secrets.README_STATS_TOKEN != '' && 'username=khoazandev&custom_title=Khoa%27s%20GitHub%20Stats&show_icons=true&theme=transparent&hide_border=true&hide_rank=true&include_all_commits=true&count_private=true' || 'username=khoazandev&custom_title=Khoa%27s%20GitHub%20Stats&show_icons=true&theme=transparent&hide_border=true&hide_rank=true' }}
@@ -36,7 +36,7 @@ jobs:
           token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Generate top languages card
-        uses: readme-tools/github-readme-stats-action@d82657a0e215a28ec48bfc9b3987999a279f93be # v1.2.0
+        uses: readme-tools/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: top-langs
           options: username=khoazandev&layout=compact&langs_count=6&theme=transparent&hide_border=true
