@@ -4,7 +4,7 @@ import { createContext, useContext } from "react";
 
 export type Locale = "en" | "vi";
 
-const translations: Record<Locale, Record<string, string>> = {
+export const translations: Record<Locale, Record<string, string>> = {
   en: {
     "nav.experience": "Experience",
     "nav.projects": "Projects",
@@ -119,54 +119,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "projects.details": "Case Study",
     "projects.codeShort": "Code",
     "projects.sourceCode": "Source Code",
-    "projects.0.role": "Frontend Developer (Team of 5) · Dec 2024 – Jun 2025",
-    "projects.0.desc":
-      "Online recruitment & applicant management platform featuring pixel-perfect Figma-to-Next.js interfaces, drag-and-drop Kanban pipeline tracking, and a live-preview CV Builder.",
-    "projects.0.h1": "Drag-and-drop Kanban & Live CV Builder (React Hook Form + Zod)",
-    "projects.0.h2": "Global state with Zustand & Role-Based Route Guards",
-    "projects.0.h3": "13+ RESTful APIs via Axios with auto JWT refresh interceptors",
-    "projects.1.role": "Frontend Developer (Solo) · Aug 2024 – Nov 2024",
-    "projects.1.desc":
-      "Computer-delivered IELTS simulation SPA with an independent split-pane layout, browser Speaking recorder with real-time waveform visualizer, and AI Writing evaluation.",
-    "projects.1.h1": "Browser Speaking recording via MediaRecorder API & waveform",
-    "projects.1.h2": "Async Writing Band Score JSON grading via Google Gemini AI SDK",
-    "projects.1.h3": "Resolved audio memory leaks & unit-tested scoring with Vitest",
-    "projects.2.role": "Full-Stack Engineer · 2026",
-    "projects.2.desc":
-      "On-premise enterprise meeting OS with Next.js 16, FastAPI, LiveKit WebRTC camera effects, Agenda Gates, and AI pipelines.",
-    "projects.2.h1": "LiveKit WebRTC with camera blur & virtual backgrounds",
-    "projects.2.h2": "Live RAG overview, STT translation & task extractors",
-    "projects.2.h3": "35 automated backend tests & Docker/K8s deployment",
-    "projects.3.role": "Frontend Developer · 2026",
-    "projects.3.desc":
-      "Modern React + Vite e-commerce frontend featuring dynamic product filtering, persistent cart, validated checkout, and Admin Dashboard.",
-    "projects.3.h1": "Search, category filtering, sorting & product detail views",
-    "projects.3.h2": "Context API + useReducer cart & localStorage persistence",
-    "projects.3.h3": "Admin CRUD dashboard, protected routes & form validation",
-    "projects.4.role": "Backend Contributor · 2025–2026",
-    "projects.4.desc":
-      "Spring Boot backend powering SmartHire ATS with JWT auth, RBAC access control, job/candidate APIs, and Dockerized deployment.",
-    "projects.4.h1": "Spring Security 6, JWT auth & RBAC access control",
-    "projects.4.h2": "Layered REST APIs for jobs, candidates & CV parsing",
-    "projects.4.h3": "Rate limiting, JUnit 5/Mockito tests & Docker Compose",
-    "projects.5.role": "Creator & AI Engineer · Nov 2026",
-    "projects.5.desc":
-      "Real-time bilingual (EN → VI) AI interview copilot, Electron desktop app, npx CLI & Agent Skill grounded in candidate CV + JD.",
-    "projects.5.h1": "Offline GPU CTranslate2 (faster-whisper + NLLB-200) & VAD",
-    "projects.5.h2": "0ms 31-intent HR playbook & CV/JD-grounded B1 responses",
-    "projects.5.h3": "Windows .exe installer (v1.0), npx CLI & Agent Skill",
-    "projects.6.role": "Creator & Systems Dev · Nov 2026",
-    "projects.6.desc":
-      "Native Rust (eframe) Windows desktop app & Ubuntu WSL Herdr workbench for isolated multi-account AI CLI sessions.",
-    "projects.6.h1": "Rust desktop UI with drag-and-drop repo & account manager",
-    "projects.6.h2": "Isolated per-project history resume & shared skills",
-    "projects.6.h3": "SHA-256 pinned Herdr/Go setup & Windows/WSL v1.0 release",
-    "projects.7.role": "Creator & Tooling Dev · Oct 2026",
-    "projects.7.desc":
-      "Multi-agent WordPress & Flatsome agency skill pack for Antigravity, Claude Code & Codex with an atomic Node.js CLI.",
-    "projects.7.h1": "5 skills: Flatsome CSS, UX Builder & handover packaging",
-    "projects.7.h2": "Atomic npx CLI with --dry-run, backup & --uninstall",
-    "projects.7.h3": "Automated test matrix, multi-OS CI & EN/VI documentation",
 
     "detail.tab.overview": "Overview & Features",
     "detail.tab.architecture": "Architecture & Tech",
@@ -343,54 +295,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "projects.details": "Chi tiết",
     "projects.codeShort": "Mã nguồn",
     "projects.sourceCode": "Mã nguồn",
-    "projects.0.role": "Frontend Developer (Nhóm 5 người) · 12/2024 – 06/2025",
-    "projects.0.desc":
-      "Nền tảng Tuyển dụng & Quản lý Ứng viên trực tuyến: xây dựng toàn bộ giao diện ứng viên & nhà tuyển dụng từ Figma, bảng Kanban kéo-thả và module CV Builder xem trước trực tiếp.",
-    "projects.0.h1": "Bảng Kanban kéo-thả & CV Builder (React Hook Form + Zod)",
-    "projects.0.h2": "Quản lý state bằng Zustand & phân quyền Role-Based Route Guards",
-    "projects.0.h3": "Tích hợp 13+ RESTful APIs qua Axios interceptors tự làm mới JWT",
-    "projects.1.role": "Frontend Developer (Dự án cá nhân) · 08/2024 – 11/2024",
-    "projects.1.desc":
-      "Ứng dụng SPA giao diện split-pane mô phỏng bài thi IELTS trên máy tính thực tế, thu âm bài thi Speaking kèm sóng âm và tích hợp AI chấm điểm Writing.",
-    "projects.1.h1": "Thu âm Speaking bằng MediaRecorder API kèm visualizer sóng âm",
-    "projects.1.h2": "Tích hợp Google Gemini AI SDK chấm điểm Writing trả về JSON",
-    "projects.1.h3": "Xử lý triệt để memory leak audio & viết unit test với Vitest",
-    "projects.2.role": "Full-Stack Engineer · 2026",
-    "projects.2.desc":
-      "Hệ điều hành phòng họp on-premise với Next.js 16, FastAPI, LiveKit WebRTC làm mờ/nền ảo camera, Agenda Gate & AI.",
-    "projects.2.h1": "LiveKit WebRTC kèm làm mờ & nền ảo camera thời gian thực",
-    "projects.2.h2": "Live RAG overview, dịch STT & AI trích xuất task/quyết định",
-    "projects.2.h3": "35 bài test backend tự động & triển khai Docker/K8s",
-    "projects.3.role": "Frontend Developer · 2026",
-    "projects.3.desc":
-      "Nền tảng e-commerce React + Vite với bộ lọc sản phẩm động, giỏ hàng lưu trữ bền vững, thanh toán chuẩn form và trang Admin.",
-    "projects.3.h1": "Tìm kiếm, lọc danh mục, sắp xếp & trang chi tiết sản phẩm",
-    "projects.3.h2": "Giỏ hàng Context API + useReducer lưu trữ localStorage",
-    "projects.3.h3": "Dashboard Admin CRUD, phân quyền route & kiểm tra checkout",
-    "projects.4.role": "Backend Contributor · 2025–2026",
-    "projects.4.desc":
-      "Hệ thống Backend Spring Boot cho SmartHire ATS với xác thực JWT, phân quyền RBAC, API việc làm/ứng viên và triển khai Docker.",
-    "projects.4.h1": "Spring Security 6, xác thực JWT & phân quyền RBAC",
-    "projects.4.h2": "RESTful API phân lớp cho việc làm, ứng viên & CV parsing",
-    "projects.4.h3": "Rate limiting, unit test JUnit 5/Mockito & Docker Compose",
-    "projects.5.role": "Tác giả & AI Engineer · 11/2026",
-    "projects.5.desc":
-      "Trợ lý phỏng vấn song ngữ (EN → VI) gồm app desktop Electron, npx CLI & Agent Skill bám sát CV + JD với dịch GPU offline.",
-    "projects.5.h1": "GPU CTranslate2 offline (faster-whisper + NLLB-200) & VAD",
-    "projects.5.h2": "Playbook 31 tình huống HR 0ms & gợi ý B1 bám sát CV/JD",
-    "projects.5.h3": "Bộ cài Windows .exe (v1.0), npx CLI & Agent Skill",
-    "projects.6.role": "Tác giả & Systems Dev · 11/2026",
-    "projects.6.desc":
-      "App desktop Windows viết bằng Rust (eframe) & workbench Herdr trên Ubuntu WSL chạy song song nhiều phiên AI CLI độc lập.",
-    "projects.6.h1": "App Rust kéo-thả repo, gom nhóm tài khoản & mở Terminal",
-    "projects.6.h2": "Tách biệt lịch sử hội thoại từng dự án & dùng chung skills",
-    "projects.6.h3": "Cài đặt Herdr/Go kiểm tra SHA-256 & bản v1.0 Windows/WSL",
-    "projects.7.role": "Tác giả & Tooling Dev · 10/2026",
-    "projects.7.desc":
-      "Bộ 5 Agent Skill cho agency WordPress & Flatsome trên Antigravity, Claude Code, Codex kèm CLI cài đặt Node.js ESM nguyên tử.",
-    "projects.7.h1": "5 skill Flatsome CSS, UX Builder & đóng gói bàn giao",
-    "projects.7.h2": "CLI npx an toàn với --dry-run, tự backup & --uninstall",
-    "projects.7.h3": "Bộ test tự động, CI đa hệ điều hành & tài liệu EN/VI",
 
     "detail.tab.overview": "Tổng quan & Tính năng",
     "detail.tab.architecture": "Kiến trúc & Kỹ thuật",

@@ -34,6 +34,7 @@ export default function ParticleField() {
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -52,12 +53,18 @@ export default function ParticleField() {
     const onMouse = (e: MouseEvent) => {
       mouseRef.current = { x: e.clientX, y: e.clientY };
     };
-    window.addEventListener("mousemove", onMouse);
+    window.addEventListener("mousemove", onMouse, { passive: true });
 
     const CONNECTION_DIST = 120;
+    const CONNECTION_DIST_SQ = CONNECTION_DIST * CONNECTION_DIST;
     const MOUSE_DIST = 150;
+    const MOUSE_DIST_SQ = MOUSE_DIST * MOUSE_DIST;
 
     const draw = () => {
+      if (document.hidden) {
+        animRef.current = 0;
+        return;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const particles = particlesRef.current;
       const mouse = mouseRef.current;
@@ -68,8 +75,9 @@ export default function ParticleField() {
         // Mouse repulsion
         const dx = p.x - mouse.x;
         const dy = p.y - mouse.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < MOUSE_DIST && dist > 0) {
+        const distSq = dx * dx + dy * dy;
+        if (distSq < MOUSE_DIST_SQ && distSq > 0) {
+          const dist = Math.sqrt(distSq);
           const force = (MOUSE_DIST - dist) / MOUSE_DIST;
           p.vx += (dx / dist) * force * 0.3;
           p.vy += (dy / dist) * force * 0.3;
@@ -98,8 +106,9 @@ export default function ParticleField() {
           const p2 = particles[j];
           const cdx = p.x - p2.x;
           const cdy = p.y - p2.y;
-          const cdist = Math.sqrt(cdx * cdx + cdy * cdy);
-          if (cdist < CONNECTION_DIST) {
+          const cdistSq = cdx * cdx + cdy * cdy;
+          if (cdistSq < CONNECTION_DIST_SQ) {
+            const cdist = Math.sqrt(cdistSq);
             const alpha = (1 - cdist / CONNECTION_DIST) * 0.15;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -114,18 +123,27 @@ export default function ParticleField() {
       animRef.current = requestAnimationFrame(draw);
     };
 
+    const onVisibility = () => {
+      if (!document.hidden && animRef.current === 0) {
+        animRef.current = requestAnimationFrame(draw);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     draw();
 
     return () => {
       cancelAnimationFrame(animRef.current);
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouse);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [initParticles]);
 
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       style={{
         position: "fixed",
         top: 0,

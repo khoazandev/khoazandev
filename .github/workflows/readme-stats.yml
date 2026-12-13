@@ -10,39 +10,89 @@ on:
       - README.md
       - .github/workflows/readme-stats.yml
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: github-readme-stats
   cancel-in-progress: true
 
 jobs:
-  cards:
+  generate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Generate stats card
-        uses: readme-tools/github-readme-stats-action@v1
+        uses: readme-tools/github-readme-stats-action@d82657a0e215a28ec48bfc9b3987999a279f93be # v1.2.0
         with:
           card: stats
-          options: username=khoazandev&custom_title=Khoa%27s%20GitHub%20Stats&show_icons=true&theme=transparent&hide_border=true&hide_rank=true&include_all_commits=true&count_private=true
+          options: ${{ secrets.README_STATS_TOKEN != '' && 'username=khoazandev&custom_title=Khoa%27s%20GitHub%20Stats&show_icons=true&theme=transparent&hide_border=true&hide_rank=true&include_all_commits=true&count_private=true' || 'username=khoazandev&custom_title=Khoa%27s%20GitHub%20Stats&show_icons=true&theme=transparent&hide_border=true&hide_rank=true' }}
           path: profile/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Generate top languages card
-        uses: readme-tools/github-readme-stats-action@v1
+        uses: readme-tools/github-readme-stats-action@d82657a0e215a28ec48bfc9b3987999a279f93be # v1.2.0
         with:
           card: top-langs
           options: username=khoazandev&layout=compact&langs_count=6&theme=transparent&hide_border=true
           path: profile/top-langs.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Upload generated SVGs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: readme-stats-cards
+          path: |
+            profile/stats.svg
+            profile/top-langs.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  commit:
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Download generated SVGs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: readme-stats-cards
+          path: ${{ runner.temp }}/readme-stats-cards
+
+      - name: Validate generated SVGs
+        run: |
+          mkdir -p profile
+          for name in stats.svg top-langs.svg; do
+            file="$RUNNER_TEMP/readme-stats-cards/$name"
+            if [ ! -f "$file" ] || [ -L "$file" ] || [ ! -s "$file" ]; then
+              echo "Invalid or empty SVG file: $file; aborting commit." >&2
+              exit 1
+            fi
+            if ! grep -qi "<svg" "$file" || grep -qiE "Something went wrong|Resource not accessible" "$file"; then
+              echo "Error card detected in $file; aborting commit." >&2
+              exit 1
+            fi
+            if grep -qiE "<script|onload=|javascript:|<foreignObject|\bon[a-z]+[[:space:]]*=" "$file"; then
+              echo "Unsafe active content detected in $file; aborting commit." >&2
+              exit 1
+            fi
+            cp -- "$file" "profile/$name"
+          done
 
       - name: Commit cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
-          git commit -m "Update GitHub Readme Stats cards" || exit 0
+          git add profile/stats.svg profile/top-langs.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Update GitHub Readme Stats cards"
           git push

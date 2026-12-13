@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll } from "framer-motion";
@@ -38,15 +38,15 @@ export default function ProjectDetailView({ slug }: { slug: string }) {
   const { scrollYProgress } = useScroll();
   const [copiedShare, setCopiedShare] = useState(false);
   const [copiedCmdIdx, setCopiedCmdIdx] = useState<number | null>(null);
+  const shareTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cmdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (!project) return;
-    const prevTitle = document.title;
-    document.title = `${project.title} — Lê Văn Khoa`;
     return () => {
-      document.title = prevTitle;
+      if (shareTimerRef.current) clearTimeout(shareTimerRef.current);
+      if (cmdTimerRef.current) clearTimeout(cmdTimerRef.current);
     };
-  }, [project]);
+  }, []);
 
   if (!project) return null;
 
@@ -55,18 +55,30 @@ export default function ProjectDetailView({ slug }: { slug: string }) {
     PROJECT_DETAILS[(currentIdx - 1 + PROJECT_DETAILS.length) % PROJECT_DETAILS.length];
   const nextProject = PROJECT_DETAILS[(currentIdx + 1) % PROJECT_DETAILS.length];
 
-  const handleCopyShare = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopiedShare(true);
-    setTimeout(() => setCopiedShare(false), 2000);
+  const handleCopyShare = async () => {
+    if (!navigator.clipboard?.writeText) return;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopiedShare(true);
+      if (shareTimerRef.current) clearTimeout(shareTimerRef.current);
+      shareTimerRef.current = setTimeout(() => setCopiedShare(false), 2000);
+    } catch {
+      // Clipboard access can be denied in insecure or unfocused contexts.
+    }
   };
 
-  const handleCopyCommand = (code: string, idx: number) => {
-    navigator.clipboard.writeText(code);
-    setCopiedCmdIdx(idx);
-    setTimeout(() => {
-      setCopiedCmdIdx((prev) => (prev === idx ? null : prev));
-    }, 2000);
+  const handleCopyCommand = async (code: string, idx: number) => {
+    if (!navigator.clipboard?.writeText) return;
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedCmdIdx(idx);
+      if (cmdTimerRef.current) clearTimeout(cmdTimerRef.current);
+      cmdTimerRef.current = setTimeout(() => {
+        setCopiedCmdIdx((prev) => (prev === idx ? null : prev));
+      }, 2000);
+    } catch {
+      // Clipboard access can be denied in insecure or unfocused contexts.
+    }
   };
 
   return (
@@ -89,11 +101,12 @@ export default function ProjectDetailView({ slug }: { slug: string }) {
           </nav>
 
           <div className="navbar-right">
-            <button className="icon-btn" onClick={toggleTheme} aria-label="Theme toggle">
+            <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Theme toggle">
               {theme === "dark" ? <FiSun size={18} /> : <FiMoon size={18} />}
             </button>
 
             <button
+              type="button"
               className="lang-toggle"
               onClick={() => setLocale(locale === "en" ? "vi" : "en")}
               aria-label="Toggle language"
@@ -185,7 +198,7 @@ export default function ProjectDetailView({ slug }: { slug: string }) {
               <span className="browser-dot yellow" />
               <span className="browser-dot green" />
               <span className="browser-url">
-                {(project.live || project.github).replace("https://", "")}
+                {(project.live || project.github).replace(/^https?:\/\//, "")}
               </span>
             </div>
             <div className="detail-preview-img-wrap detail-preview-img-tall">

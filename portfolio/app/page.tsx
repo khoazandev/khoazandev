@@ -31,6 +31,11 @@ import {
 } from "react-icons/fi";
 import { useLocale } from "./i18n";
 import { useTheme } from "./components/ThemeProvider";
+import {
+  PROJECT_FILTER_TECHS,
+  filterProjectsByTech,
+  type ProjectDetail,
+} from "./data/projectDetails";
 import ParticleField from "./components/ParticleField";
 import CustomCursor from "./components/CustomCursor";
 import TiltCard from "./components/TiltCard";
@@ -108,7 +113,7 @@ function TechMarquee() {
     "Zustand",
     "Redux Toolkit",
     "Figma UI/UX",
-    "PageSpeed 90+",
+    "PageSpeed 85+",
     "Gemini AI SDK",
     "Spring Boot",
     "FastAPI",
@@ -214,6 +219,7 @@ function Navbar({ onSearchOpen }: { onSearchOpen: () => void }) {
 
         <div className="navbar-right">
           <button
+            type="button"
             className="search-trigger-btn"
             onClick={onSearchOpen}
             aria-label="Search"
@@ -223,11 +229,12 @@ function Navbar({ onSearchOpen }: { onSearchOpen: () => void }) {
             <kbd className="search-kbd">⌘K</kbd>
           </button>
 
-          <button className="icon-btn" onClick={toggleTheme} aria-label="Theme toggle">
+          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Theme toggle">
             {theme === "dark" ? <FiSun size={18} /> : <FiMoon size={18} />}
           </button>
 
           <button
+            type="button"
             className="lang-toggle"
             onClick={() => setLocale(locale === "en" ? "vi" : "en")}
             aria-label="Toggle language"
@@ -238,9 +245,11 @@ function Navbar({ onSearchOpen }: { onSearchOpen: () => void }) {
           </button>
 
           <button
+            type="button"
             className="mobile-menu-btn"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
+            aria-expanded={open}
           >
             {open ? "✕" : "☰"}
           </button>
@@ -253,64 +262,60 @@ function Navbar({ onSearchOpen }: { onSearchOpen: () => void }) {
 /* ================================================================
    HERO + STATS BAR
    ================================================================ */
+function HeroTypingText({ phrases }: { phrases: string[] }) {
+  const [current, setCurrent] = useState(0);
+  const [text, setText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const phrase = phrases[current] ?? "";
+    let timer: ReturnType<typeof setTimeout>;
+
+    if (!isDeleting && text.length < phrase.length) {
+      timer = setTimeout(() => {
+        setText(phrase.slice(0, text.length + 1));
+      }, 48);
+    } else if (!isDeleting) {
+      timer = setTimeout(() => {
+        setIsDeleting(true);
+      }, 1800);
+    } else if (text.length > 0) {
+      timer = setTimeout(() => {
+        const nextText = phrase.slice(0, text.length - 1);
+        setText(nextText);
+        if (nextText.length === 0) {
+          setIsDeleting(false);
+          setCurrent((c) => (c + 1) % phrases.length);
+        }
+      }, 26);
+    } else {
+      timer = setTimeout(() => {
+        setIsDeleting(false);
+        setCurrent((c) => (c + 1) % phrases.length);
+      }, 0);
+    }
+
+    return () => clearTimeout(timer);
+  }, [text, isDeleting, current, phrases]);
+
+  return <>{text}</>;
+}
+
 function Hero() {
   const { t, locale } = useLocale();
   const cvPath = locale === "vi" ? "/khoazandev/CV_LeVanKhoa_VI.pdf" : "/khoazandev/CV_LeVanKhoa.pdf";
   const cvFileName = locale === "vi" ? "CV_LeVanKhoa_VI.pdf" : "CV_LeVanKhoa_EN.pdf";
 
-  const phrases = [
-    t("hero.typing.0"),
-    t("hero.typing.1"),
-    t("hero.typing.2"),
-    t("hero.typing.3"),
-  ];
+  const phrases = useMemo(
+    () => [
+      t("hero.typing.0"),
+      t("hero.typing.1"),
+      t("hero.typing.2"),
+      t("hero.typing.3"),
+    ],
+    [t],
+  );
   const typingResetKey = phrases.join("|");
-  const [current, setCurrent] = useState(0);
-  const [text, setText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    setText("");
-    setCurrent(0);
-    setIsDeleting(false);
-    setIsPaused(false);
-  }, [typingResetKey]);
-
-  useEffect(() => {
-    const phrase = phrases[current];
-
-    if (isPaused) {
-      timerRef.current = setTimeout(() => {
-        setIsPaused(false);
-        setIsDeleting(true);
-      }, 1800);
-      return () => {
-        if (timerRef.current) clearTimeout(timerRef.current);
-      };
-    }
-
-    if (!isDeleting && text.length < phrase.length) {
-      timerRef.current = setTimeout(() => {
-        setText(phrase.slice(0, text.length + 1));
-      }, 48);
-    } else if (!isDeleting && text.length === phrase.length) {
-      setIsPaused(true);
-    } else if (isDeleting && text.length > 0) {
-      timerRef.current = setTimeout(() => {
-        setText(phrase.slice(0, text.length - 1));
-      }, 26);
-    } else if (isDeleting && text.length === 0) {
-      setIsDeleting(false);
-      setCurrent((c) => (c + 1) % phrases.length);
-    }
-
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text, isDeleting, current, isPaused]);
 
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.32], [1, 0.15]);
@@ -395,7 +400,7 @@ function Hero() {
         transition={{ delay: 0.65, duration: 0.4 }}
       >
         <span className="prompt">&gt; </span>
-        {text}
+        <HeroTypingText key={typingResetKey} phrases={phrases} />
         <span className="cursor">|</span>
       </motion.div>
 
@@ -553,136 +558,17 @@ function Experience() {
 /* ================================================================
    PROJECTS (Flagship Spotlight with Live Previews + Filterable Grid)
    ================================================================ */
-interface ProjectItem {
-  slug: string;
-  title: string;
-  role: string;
-  desc: string;
-  featured: boolean;
-  preview?: string;
-  accent: string;
-  highlights: string[];
-  tech: string[];
-  github: string;
-  live?: string;
-  release?: string;
-}
-
 function Projects() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const [activeFilter, setActiveFilter] = useState("All");
 
-  const projectsData: ProjectItem[] = [
-    {
-      slug: "smarthire",
-      title: "SmartHire – Recruitment Platform",
-      role: t("projects.0.role"),
-      desc: t("projects.0.desc"),
-      featured: true,
-      preview: "/khoazandev/project-smarthire.png",
-      accent: "linear-gradient(135deg, rgba(0, 255, 136, 0.16), rgba(59, 130, 246, 0.14))",
-      highlights: [t("projects.0.h1"), t("projects.0.h2"), t("projects.0.h3")],
-      tech: ["Next.js", "TypeScript", "Zustand", "TailwindCSS", "Axios", "React Hook Form", "Zod"],
-      github: "https://github.com/khoazandev/smart-hire-web",
-      live: "https://khoazandev.github.io/smart-hire-web/",
-    },
-    {
-      slug: "ielts-web",
-      title: "IELTS Mock Test & AI Platform",
-      role: t("projects.1.role"),
-      desc: t("projects.1.desc"),
-      featured: true,
-      preview: "/khoazandev/project-ielts.png",
-      accent: "linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(168, 85, 247, 0.14))",
-      highlights: [t("projects.1.h1"), t("projects.1.h2"), t("projects.1.h3")],
-      tech: ["React.js", "TypeScript", "Vite", "Zustand", "TailwindCSS", "Vitest", "Gemini AI SDK", "MediaRecorder API"],
-      github: "https://github.com/khoazandev/IELTS_WEB",
-      live: "https://khoazandev.github.io/IELTS_WEB/",
-    },
-    {
-      slug: "axiom",
-      title: "Axiom – Enterprise Meeting OS",
-      role: t("projects.2.role"),
-      desc: t("projects.2.desc"),
-      featured: false,
-      accent: "linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(16, 185, 129, 0.08))",
-      highlights: [t("projects.2.h1"), t("projects.2.h2"), t("projects.2.h3")],
-      tech: ["Next.js", "TypeScript", "TailwindCSS", "Zustand", "FastAPI", "LiveKit"],
-      github: "https://github.com/khoazandev/Axiom-meeting-protocol",
-    },
-    {
-      slug: "interviewbridge-ai",
-      title: "InterviewBridge AI – Bilingual Copilot",
-      role: t("projects.5.role"),
-      desc: t("projects.5.desc"),
-      featured: false,
-      accent: "linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.12))",
-      highlights: [t("projects.5.h1"), t("projects.5.h2"), t("projects.5.h3")],
-      tech: ["Electron", "Node.js", "Python", "CTranslate2", "Gemini AI SDK", "llama.cpp"],
-      github: "https://github.com/khoazandev/InterviewBridge-AI",
-      release: "https://github.com/khoazandev/InterviewBridge-AI/releases/latest",
-    },
-    {
-      slug: "multi-agent-cli",
-      title: "Multi Agent CLI – Rust Workbench",
-      role: t("projects.6.role"),
-      desc: t("projects.6.desc"),
-      featured: false,
-      accent: "linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(59, 130, 246, 0.1))",
-      highlights: [t("projects.6.h1"), t("projects.6.h2"), t("projects.6.h3")],
-      tech: ["Rust", "eframe", "Go", "Python", "WSL / Herdr", "PowerShell"],
-      github: "https://github.com/khoazandev/multi-agent-cli",
-      release: "https://github.com/khoazandev/multi-agent-cli/releases/latest",
-    },
-    {
-      slug: "wordpress-agent-skills",
-      title: "WordPress Agent Skills – Agency Pack",
-      role: t("projects.7.role"),
-      desc: t("projects.7.desc"),
-      featured: false,
-      accent: "linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(168, 85, 247, 0.1))",
-      highlights: [t("projects.7.h1"), t("projects.7.h2"), t("projects.7.h3")],
-      tech: ["Node.js", "JavaScript", "PHP", "WordPress", "Flatsome", "CI/CD"],
-      github: "https://github.com/khoazandev/Wordpress-agent-skills",
-    },
-    {
-      slug: "novacart",
-      title: "NovaCart – E-Commerce Platform",
-      role: t("projects.3.role"),
-      desc: t("projects.3.desc"),
-      featured: false,
-      accent: "linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(59, 130, 246, 0.08))",
-      highlights: [t("projects.3.h1"), t("projects.3.h2"), t("projects.3.h3")],
-      tech: ["React.js", "Vite", "React Router", "Context API", "CSS3"],
-      github: "https://github.com/khoazandev/NovaCart",
-    },
-    {
-      slug: "smarthire-backend",
-      title: "SmartHire – Enterprise Backend API",
-      role: t("projects.4.role"),
-      desc: t("projects.4.desc"),
-      featured: false,
-      accent: "linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(0, 255, 136, 0.08))",
-      highlights: [t("projects.4.h1"), t("projects.4.h2"), t("projects.4.h3")],
-      tech: ["Java", "Spring Boot", "Spring Security", "PostgreSQL", "Docker"],
-      github: "https://github.com/khoazandev/smart-hire-backend",
-    },
-  ];
-
-  const allTechs = useMemo(() => {
-    return ["All", "Next.js", "React.js", "TypeScript", "Zustand", "TailwindCSS", "Gemini AI SDK", "Electron", "Rust", "Node.js", "FastAPI", "Spring Boot"];
-  }, []);
-
-  const filtered =
-    activeFilter === "All"
-      ? projectsData
-      : projectsData.filter((p) => p.tech.includes(activeFilter));
+  const filtered = useMemo(() => filterProjectsByTech(activeFilter), [activeFilter]);
 
   const featuredList = filtered.filter((p) => p.featured);
   const secondaryList = filtered.filter((p) => !p.featured);
 
-  const renderProjectCard = (p: ProjectItem, i: number) => (
-    <ScrollReveal key={p.title} delay={i * 0.08} variant="scale">
+  const renderProjectCard = (p: ProjectDetail, i: number) => (
+    <ScrollReveal key={p.slug} delay={i * 0.08} variant="scale">
       <TiltCard className={p.featured ? "featured-tilt" : ""}>
         <div className={`project-card${p.featured ? " project-card-featured" : ""}`}>
           {p.preview && (
@@ -697,7 +583,9 @@ function Projects() {
                 <span className="browser-dot red" />
                 <span className="browser-dot yellow" />
                 <span className="browser-dot green" />
-                <span className="browser-url">{p.live?.replace("https://", "")}</span>
+                <span className="browser-url">
+                  {(p.live || p.github).replace(/^https?:\/\//, "")}
+                </span>
               </div>
               <div className="project-preview-img-box">
                 <Image
@@ -713,7 +601,7 @@ function Projects() {
 
           <div className="project-banner" style={{ background: p.accent }}>
             <div className="project-meta-top">
-              <span className="project-role-tag">{p.role}</span>
+              <span className="project-role-tag">{p.role[locale]}</span>
               {p.featured && (
                 <span className="project-featured-badge">
                   <FiStar size={12} /> {t("projects.featured")}
@@ -728,13 +616,13 @@ function Projects() {
           </div>
 
           <div className="project-body">
-            <p className="project-desc">{p.desc}</p>
+            <p className="project-desc">{p.cardDesc[locale]}</p>
 
             <ul className="project-highlights">
-              {p.highlights.map((h) => (
-                <li key={h}>
+              {p.cardHighlights.map((h) => (
+                <li key={h.en}>
                   <FiCheckCircle size={14} className="highlight-icon" />
-                  <span>{h}</span>
+                  <span>{h[locale]}</span>
                 </li>
               ))}
             </ul>
@@ -796,10 +684,12 @@ function Projects() {
 
       <ScrollReveal>
         <div className="project-filters">
-          {allTechs.map((tech) => (
+          {PROJECT_FILTER_TECHS.map((tech) => (
             <button
               key={tech}
+              type="button"
               className={`filter-pill${activeFilter === tech ? " active" : ""}`}
+              aria-pressed={activeFilter === tech}
               onClick={() => setActiveFilter(tech)}
             >
               {tech}
@@ -894,6 +784,12 @@ function Skills() {
 /* ================================================================
    ABOUT, EDUCATION & AWARDS
    ================================================================ */
+function renderStrongText(text: string) {
+  return text.split(/<strong>(.*?)<\/strong>/g).map((part, idx) =>
+    idx % 2 === 1 ? <strong key={idx}>{part}</strong> : part,
+  );
+}
+
 function About() {
   const { t } = useLocale();
 
@@ -918,8 +814,8 @@ function About() {
       <div className="about-content">
         <ScrollReveal delay={0.08} variant="left">
           <div className="about-text">
-            <p dangerouslySetInnerHTML={{ __html: t("about.p1") }} />
-            <p dangerouslySetInnerHTML={{ __html: t("about.p2") }} />
+            <p>{renderStrongText(t("about.p1"))}</p>
+            <p>{renderStrongText(t("about.p2"))}</p>
             <p>{t("about.p3")}</p>
 
             <div className="about-info-grid">
@@ -993,13 +889,28 @@ function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sentTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cvPath = locale === "vi" ? "/khoazandev/CV_LeVanKhoa_VI.pdf" : "/khoazandev/CV_LeVanKhoa.pdf";
   const cvFileName = locale === "vi" ? "CV_LeVanKhoa_VI.pdf" : "CV_LeVanKhoa_EN.pdf";
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText("levankhoa2004@gmail.com");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (sentTimerRef.current) clearTimeout(sentTimerRef.current);
+    };
+  }, []);
+
+  const copyEmail = async () => {
+    if (!navigator.clipboard?.writeText) return;
+    try {
+      await navigator.clipboard.writeText("levankhoa2004@gmail.com");
+      setCopied(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard access can be denied in insecure or unfocused contexts.
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -1008,7 +919,8 @@ function Contact() {
     const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
     window.location.href = `mailto:levankhoa2004@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
-    setTimeout(() => setSent(false), 4000);
+    if (sentTimerRef.current) clearTimeout(sentTimerRef.current);
+    sentTimerRef.current = setTimeout(() => setSent(false), 4000);
   };
 
   return (
@@ -1068,7 +980,10 @@ function Contact() {
             <div className="form-group">
               <input
                 type="text"
+                name="name"
+                autoComplete="name"
                 placeholder={t("contact.form.name")}
+                aria-label={t("contact.form.name")}
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 required
@@ -1077,7 +992,10 @@ function Contact() {
             <div className="form-group">
               <input
                 type="email"
+                name="email"
+                autoComplete="email"
                 placeholder={t("contact.form.email")}
+                aria-label={t("contact.form.email")}
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 required
@@ -1085,7 +1003,9 @@ function Contact() {
             </div>
             <div className="form-group">
               <textarea
+                name="message"
                 placeholder={t("contact.form.message")}
+                aria-label={t("contact.form.message")}
                 rows={5}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}

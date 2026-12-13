@@ -12,24 +12,34 @@ interface Message {
   time: string;
 }
 
-export default function LiveChat() {
-  const { t, locale } = useLocale();
-  const [open, setOpen] = useState(false);
+function LiveChatSession({
+  open,
+  setOpen,
+}: {
+  open: boolean;
+  setOpen: (next: boolean) => void;
+}) {
+  const { t } = useLocale();
   const [input, setInput] = useState("");
   const bodyRef = useRef<HTMLDivElement>(null);
-  const [messages, setMessages] = useState<Message[]>([]);
+  const nextIdRef = useRef(2);
+  const timersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+  const [messages, setMessages] = useState<Message[]>(() => [
+    {
+      id: 1,
+      text: t("chat.welcome"),
+      from: "bot",
+      time: "",
+    },
+  ]);
 
   useEffect(() => {
-    setMessages([
-      {
-        id: 1,
-        text: t("chat.welcome"),
-        from: "bot",
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-      },
-    ]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [locale]);
+    const timers = timersRef.current;
+    return () => {
+      timers.forEach((id) => clearTimeout(id));
+      timers.clear();
+    };
+  }, []);
 
   useEffect(() => {
     if (bodyRef.current) {
@@ -74,14 +84,18 @@ export default function LiveChat() {
 
   const pushConversation = (userText: string, botText: string) => {
     const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    setMessages((prev) => [...prev, { id: Date.now(), text: userText, from: "user", time: now }]);
-    setTimeout(() => {
+    const userId = nextIdRef.current++;
+    setMessages((prev) => [...prev, { id: userId, text: userText, from: "user", time: now }]);
+    const timer = setTimeout(() => {
+      timersRef.current.delete(timer);
       const replyTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const botId = nextIdRef.current++;
       setMessages((prev) => [
         ...prev,
-        { id: Date.now() + 1, text: botText, from: "bot", time: replyTime },
+        { id: botId, text: botText, from: "bot", time: replyTime },
       ]);
     }, 350);
+    timersRef.current.add(timer);
   };
 
   const sendMessage = () => {
@@ -94,11 +108,13 @@ export default function LiveChat() {
   return (
     <>
       <motion.button
+        type="button"
         className="chat-toggle"
         onClick={() => setOpen(!open)}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.94 }}
         aria-label="Toggle chat"
+        aria-expanded={open}
       >
         {open ? <FiX size={24} /> : <FiMessageCircle size={24} />}
       </motion.button>
@@ -107,6 +123,8 @@ export default function LiveChat() {
         {open && (
           <motion.div
             className="chat-window"
+            role="dialog"
+            aria-label="khoa.dev AI"
             initial={{ opacity: 0, y: 20, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.92 }}
@@ -120,7 +138,7 @@ export default function LiveChat() {
                   <div className="chat-header-status">{t("chat.status")}</div>
                 </div>
               </div>
-              <button className="chat-close" onClick={() => setOpen(false)} aria-label="Close chat">
+              <button type="button" className="chat-close" onClick={() => setOpen(false)} aria-label="Close chat">
                 <FiX size={18} />
               </button>
             </div>
@@ -129,7 +147,7 @@ export default function LiveChat() {
               {messages.map((msg) => (
                 <div key={msg.id} className={`chat-msg chat-msg-${msg.from}`}>
                   <div className="chat-msg-bubble">{msg.text}</div>
-                  <div className="chat-msg-time">{msg.time}</div>
+                  {msg.time && <div className="chat-msg-time">{msg.time}</div>}
                 </div>
               ))}
             </div>
@@ -154,9 +172,10 @@ export default function LiveChat() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && sendMessage()}
                 placeholder={t("chat.inputPlaceholder")}
+                aria-label={t("chat.inputPlaceholder")}
                 className="chat-input"
               />
-              <button className="chat-send-btn" onClick={sendMessage} aria-label="Send message">
+              <button type="button" className="chat-send-btn" onClick={sendMessage} aria-label="Send message">
                 <FiSend size={16} />
               </button>
             </div>
@@ -165,4 +184,10 @@ export default function LiveChat() {
       </AnimatePresence>
     </>
   );
+}
+
+export default function LiveChat() {
+  const { locale } = useLocale();
+  const [open, setOpen] = useState(false);
+  return <LiveChatSession key={locale} open={open} setOpen={setOpen} />;
 }

@@ -14,7 +14,13 @@ export default function CustomCursor() {
   const animRef = useRef<number>(0);
 
   useEffect(() => {
-    if ("ontouchstart" in window || window.matchMedia("(pointer: coarse)").matches) return;
+    if (
+      "ontouchstart" in window ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
 
     const onMove = (e: MouseEvent) => {
       posRef.current = { x: e.clientX, y: e.clientY };
@@ -29,11 +35,17 @@ export default function CustomCursor() {
       }
     };
 
+    const onLeave = () => {
+      visibleRef.current = false;
+      setVisible(false);
+    };
+
     const onDown = () => setClicking(true);
     const onUp = () => setClicking(false);
 
     const onOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
+      if (!(e.target instanceof Element)) return;
+      const target = e.target;
       const isInteractive =
         target.tagName === "A" ||
         target.tagName === "BUTTON" ||
@@ -47,6 +59,10 @@ export default function CustomCursor() {
     };
 
     const animate = () => {
+      if (document.hidden) {
+        animRef.current = 0;
+        return;
+      }
       outerPos.current.x += (posRef.current.x - outerPos.current.x) * 0.18;
       outerPos.current.y += (posRef.current.y - outerPos.current.y) * 0.18;
       if (outerRef.current) {
@@ -54,12 +70,21 @@ export default function CustomCursor() {
       }
       animRef.current = requestAnimationFrame(animate);
     };
+
+    const onVisibility = () => {
+      if (!document.hidden && animRef.current === 0) {
+        animRef.current = requestAnimationFrame(animate);
+      }
+    };
+
     animate();
 
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("mousedown", onDown);
     window.addEventListener("mouseup", onUp);
     document.addEventListener("mouseover", onOver);
+    document.addEventListener("mouseleave", onLeave);
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
       cancelAnimationFrame(animRef.current);
@@ -67,6 +92,8 @@ export default function CustomCursor() {
       window.removeEventListener("mousedown", onDown);
       window.removeEventListener("mouseup", onUp);
       document.removeEventListener("mouseover", onOver);
+      document.removeEventListener("mouseleave", onLeave);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
@@ -76,6 +103,7 @@ export default function CustomCursor() {
     <>
       <div
         ref={outerRef}
+        aria-hidden="true"
         style={{
           position: "fixed",
           top: 0,
@@ -93,6 +121,7 @@ export default function CustomCursor() {
       />
       <div
         ref={innerRef}
+        aria-hidden="true"
         style={{
           position: "fixed",
           top: 0,

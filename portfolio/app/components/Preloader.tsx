@@ -2,80 +2,65 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { PRELOADER_DURATION_MS, shouldShowPreloader } from "../lib/preloader";
 
 export default function Preloader() {
-  const [loading, setLoading] = useState(true);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 650);
-    return () => clearTimeout(timer);
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let storage: Storage | null = null;
+    try {
+      storage = window.sessionStorage;
+    } catch {
+      storage = null;
+    }
+
+    if (!shouldShowPreloader({ prefersReducedMotion, storage })) {
+      return;
+    }
+
+    const showFrame = requestAnimationFrame(() => setVisible(true));
+    const hideTimer = setTimeout(() => setVisible(false), PRELOADER_DURATION_MS);
+
+    return () => {
+      cancelAnimationFrame(showFrame);
+      clearTimeout(hideTimer);
+    };
   }, []);
 
   return (
     <AnimatePresence>
-      {loading && (
+      {visible && (
         <motion.div
           className="preloader"
+          aria-hidden="true"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           style={{
             position: "fixed",
-            inset: 0,
+            top: 0,
+            left: 0,
+            right: 0,
             zIndex: 100000,
-            background: "var(--bg-primary)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 20,
+            pointerEvents: "none",
           }}
         >
           <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: PRELOADER_DURATION_MS / 1000, ease: [0.22, 1, 0.36, 1] }}
             style={{
-              fontFamily: "'JetBrains Mono', monospace",
-              fontSize: "2.2rem",
-              fontWeight: 700,
-              overflow: "hidden",
+              height: 3,
+              transformOrigin: "left",
+              background: "linear-gradient(90deg, var(--accent-green), var(--accent-blue))",
             }}
-          >
-            <motion.span
-              initial={{ y: 36, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              style={{ display: "inline-block", color: "var(--accent-green)" }}
-            >
-              khoa
-            </motion.span>
-            <motion.span
-              initial={{ y: 36, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.08, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              style={{ display: "inline-block", color: "var(--text-muted)" }}
-            >
-              .dev
-            </motion.span>
-          </motion.div>
-
-          <div
-            style={{
-              width: 140,
-              height: 2,
-              background: "var(--border-color)",
-              borderRadius: 1,
-              overflow: "hidden",
-            }}
-          >
-            <motion.div
-              initial={{ width: "0%" }}
-              animate={{ width: "100%" }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              style={{
-                height: "100%",
-                background: "linear-gradient(90deg, var(--accent-green), var(--accent-blue))",
-                borderRadius: 1,
-              }}
-            />
-          </div>
+          />
         </motion.div>
       )}
     </AnimatePresence>

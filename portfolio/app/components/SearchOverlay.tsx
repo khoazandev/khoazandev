@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiSearch, FiX, FiArrowUpRight } from "react-icons/fi";
 import { useLocale } from "../i18n";
+import { PROJECT_DETAILS } from "../data/projectDetails";
 
 interface SearchResult {
   title: string;
@@ -26,9 +27,9 @@ export default function SearchOverlay({
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (open) {
-      setTimeout(() => inputRef.current?.focus(), 60);
-    }
+    if (!open) return;
+    const timer = setTimeout(() => inputRef.current?.focus(), 60);
+    return () => clearTimeout(timer);
   }, [open]);
 
   const handleClose = useCallback(() => {
@@ -37,8 +38,9 @@ export default function SearchOverlay({
   }, [onClose]);
 
   useEffect(() => {
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && open) handleClose();
+      if (e.key === "Escape") handleClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -66,94 +68,13 @@ export default function SearchOverlay({
       section: t("nav.experience"),
       href: "#experience",
     },
-    {
-      title: isVi
-        ? "SmartHire – Nền tảng Tuyển dụng & Ứng tuyển"
-        : "SmartHire – Recruitment Platform",
-      subtitle: isVi
-        ? "Next.js · TypeScript · Zustand · Bảng Kanban · CV Builder"
-        : "Next.js · TypeScript · Zustand · Kanban · CV Builder",
+    ...PROJECT_DETAILS.map((p) => ({
+      title: p.searchTitle[locale],
+      subtitle: p.searchSubtitle[locale],
       section: t("nav.projects"),
       href: "#projects",
-      projectSlug: "smarthire",
-    },
-    {
-      title: isVi
-        ? "IELTS Mock Test & AI Platform – Thi thử & Chấm điểm AI"
-        : "IELTS Mock Test & AI Platform",
-      subtitle: isVi
-        ? "React.js · Vite · Gemini AI SDK · Thu âm Speaking & Sóng âm"
-        : "React.js · Vite · Gemini AI SDK · MediaRecorder API",
-      section: t("nav.projects"),
-      href: "#projects",
-      projectSlug: "ielts-web",
-    },
-    {
-      title: isVi
-        ? "Axiom – Hệ điều hành Phòng họp Doanh nghiệp"
-        : "Axiom – Enterprise Meeting OS",
-      subtitle: isVi
-        ? "Next.js 16 · FastAPI · LiveKit WebRTC · Live RAG · Hiệu ứng Camera"
-        : "Next.js 16 · FastAPI · LiveKit WebRTC · Live RAG · Camera Effects",
-      section: t("nav.projects"),
-      href: "#projects",
-      projectSlug: "axiom",
-    },
-    {
-      title: isVi
-        ? "InterviewBridge AI – Trợ lý Phỏng vấn Song ngữ"
-        : "InterviewBridge AI – Bilingual Copilot",
-      subtitle: isVi
-        ? "Electron · GPU CTranslate2 · Gemini AI SDK · npx CLI · Phỏng vấn CV+JD · v1.0"
-        : "Electron · GPU CTranslate2 · Gemini AI SDK · npx CLI · v1.0.0",
-      section: t("nav.projects"),
-      href: "#projects",
-      projectSlug: "interviewbridge-ai",
-    },
-    {
-      title: isVi
-        ? "Multi Agent CLI – App Rust & Workbench WSL"
-        : "Multi Agent CLI – Rust Workbench",
-      subtitle: isVi
-        ? "Rust (eframe) · Go · WSL Herdr · Quản lý đa phiên Agent · v1.0"
-        : "Rust (eframe) · Go · WSL Herdr · Multi-Project Agent Manager · v1.0.0",
-      section: t("nav.projects"),
-      href: "#projects",
-      projectSlug: "multi-agent-cli",
-    },
-    {
-      title: isVi
-        ? "WordPress Agent Skills – Bộ Skill Chuẩn Agency"
-        : "WordPress Agent Skills – Agency Pack",
-      subtitle: isVi
-        ? "Node.js ESM · PHP · Flatsome · CLI npx nguyên tử · CI đa hệ điều hành"
-        : "Node.js ESM · PHP · Flatsome · Atomic npx CLI · Multi-OS CI",
-      section: t("nav.projects"),
-      href: "#projects",
-      projectSlug: "wordpress-agent-skills",
-    },
-    {
-      title: isVi
-        ? "NovaCart – Nền tảng Thương mại Điện tử"
-        : "NovaCart – E-Commerce Platform",
-      subtitle: isVi
-        ? "React.js · Vite · Context API + useReducer · Trang quản trị Admin"
-        : "React.js · Vite · Context API + useReducer · Admin Dashboard",
-      section: t("nav.projects"),
-      href: "#projects",
-      projectSlug: "novacart",
-    },
-    {
-      title: isVi
-        ? "SmartHire – Hệ thống Backend Enterprise API"
-        : "SmartHire – Enterprise Backend API",
-      subtitle: isVi
-        ? "Java · Spring Boot · Spring Security · Xác thực JWT & RBAC"
-        : "Java · Spring Boot · Spring Security · JWT & RBAC",
-      section: t("nav.projects"),
-      href: "#projects",
-      projectSlug: "smarthire-backend",
-    },
+      projectSlug: p.slug,
+    })),
     {
       title: "React.js / Next.js / TypeScript / TailwindCSS",
       subtitle: isVi
@@ -218,22 +139,26 @@ export default function SearchOverlay({
         >
           <motion.div
             className="search-container"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("nav.searchHint")}
             initial={{ y: -24, opacity: 0, scale: 0.98 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: -24, opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="search-input-row">
-              <FiSearch size={20} />
+              <FiSearch size={20} aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
                 className="search-input"
                 placeholder={t("search.placeholder")}
+                aria-label={t("search.placeholder")}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
-              <button className="search-close-btn" onClick={handleClose} aria-label="Close search">
+              <button type="button" className="search-close-btn" onClick={handleClose} aria-label="Close search">
                 <FiX size={20} />
               </button>
             </div>

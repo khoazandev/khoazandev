@@ -38,10 +38,16 @@ export interface UsageStep {
 export interface ProjectDetail {
   slug: string;
   title: string;
+  featured: boolean;
   category: LocalizedText;
   status: LocalizedText;
   role: LocalizedText;
   tagline: LocalizedText;
+  cardDesc: LocalizedText;
+  cardHighlights: LocalizedText[];
+  tech: string[];
+  searchTitle: LocalizedText;
+  searchSubtitle: LocalizedText;
   accent: string;
   preview?: string;
   github: string;
@@ -60,10 +66,26 @@ export interface ProjectDetail {
   tips: LocalizedText[];
 }
 
+export const PROJECT_FILTER_TECHS = [
+  "All",
+  "Next.js",
+  "React.js",
+  "TypeScript",
+  "Zustand",
+  "TailwindCSS",
+  "Gemini AI SDK",
+  "Electron",
+  "Rust",
+  "Node.js",
+  "FastAPI",
+  "Spring Boot",
+] as const;
+
 export const PROJECT_DETAILS: ProjectDetail[] = [
   {
     slug: "smarthire",
     title: "SmartHire – Recruitment Platform",
+    featured: true,
     category: {
       en: "Flagship Web App · ATS",
       vi: "Dự án Trọng điểm · ATS",
@@ -79,6 +101,33 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
     tagline: {
       en: "Glassmorphic Applicant Tracking System connecting Job Seekers and Employers with Kanban pipelines and an AI CV Studio.",
       vi: "Nền tảng tuyển dụng & quản lý ứng viên hiện đại kết nối ứng viên và nhà tuyển dụng với Kanban kéo-thả và AI CV Studio.",
+    },
+    cardDesc: {
+      en: "Online recruitment & applicant management platform featuring pixel-perfect Figma-to-Next.js interfaces, drag-and-drop Kanban pipeline tracking, and a live-preview CV Builder.",
+      vi: "Nền tảng Tuyển dụng & Quản lý Ứng viên trực tuyến: xây dựng toàn bộ giao diện ứng viên & nhà tuyển dụng từ Figma, bảng Kanban kéo-thả và module CV Builder xem trước trực tiếp.",
+    },
+    cardHighlights: [
+      {
+        en: "Drag-and-drop Kanban & Live CV Builder (React Hook Form + Zod)",
+        vi: "Bảng Kanban kéo-thả & CV Builder (React Hook Form + Zod)",
+      },
+      {
+        en: "Global state with Zustand & Role-Based Route Guards",
+        vi: "Quản lý state bằng Zustand & phân quyền Role-Based Route Guards",
+      },
+      {
+        en: "13+ RESTful APIs via Axios with auto JWT refresh interceptors",
+        vi: "Tích hợp 13+ RESTful APIs qua Axios interceptors tự làm mới JWT",
+      },
+    ],
+    tech: ["Next.js", "TypeScript", "Zustand", "TailwindCSS", "Axios", "React Hook Form", "Zod"],
+    searchTitle: {
+      en: "SmartHire – Recruitment Platform",
+      vi: "SmartHire – Nền tảng Tuyển dụng & Ứng tuyển",
+    },
+    searchSubtitle: {
+      en: "Next.js · TypeScript · Zustand · Kanban · CV Builder",
+      vi: "Next.js · TypeScript · Zustand · Bảng Kanban · CV Builder",
     },
     accent: "linear-gradient(135deg, rgba(0, 255, 136, 0.16), rgba(59, 130, 246, 0.14))",
     preview: "/khoazandev/project-smarthire.png",
@@ -249,6 +298,7 @@ npm run dev`,
   {
     slug: "ielts-web",
     title: "IELTS Mock Test & AI Platform",
+    featured: true,
     category: {
       en: "Flagship Web App · EdTech AI",
       vi: "Dự án Trọng điểm · EdTech AI",
@@ -259,11 +309,38 @@ npm run dev`,
     },
     role: {
       en: "Frontend Developer (Solo) · Aug 2024 – Nov 2024",
-      vi: "Frontend Developer (Cá nhân) · 08/2024 – 11/2024",
+      vi: "Frontend Developer (Dự án cá nhân) · 08/2024 – 11/2024",
     },
     tagline: {
       en: "Computer-delivered IELTS simulation platform covering Listening, Reading, Writing, and Speaking with Gemini AI rubric grading.",
       vi: "Nền tảng thi thử IELTS trên máy tính đầy đủ 4 kỹ năng Nghe – Đọc – Viết – Nói kèm chấm điểm và phản hồi từ Google Gemini AI.",
+    },
+    cardDesc: {
+      en: "Computer-delivered IELTS simulation SPA with an independent split-pane layout, browser Speaking recorder with real-time waveform visualizer, and AI Writing evaluation.",
+      vi: "Ứng dụng SPA giao diện split-pane mô phỏng bài thi IELTS trên máy tính thực tế, thu âm bài thi Speaking kèm sóng âm và tích hợp AI chấm điểm Writing.",
+    },
+    cardHighlights: [
+      {
+        en: "Browser Speaking recording via MediaRecorder API & waveform",
+        vi: "Thu âm Speaking bằng MediaRecorder API kèm visualizer sóng âm",
+      },
+      {
+        en: "Async Writing Band Score JSON grading via Google Gemini AI SDK",
+        vi: "Tích hợp Google Gemini AI SDK chấm điểm Writing trả về JSON",
+      },
+      {
+        en: "Resolved audio memory leaks & unit-tested scoring with Vitest",
+        vi: "Xử lý triệt để memory leak audio & viết unit test với Vitest",
+      },
+    ],
+    tech: ["React.js", "TypeScript", "Vite", "Zustand", "TailwindCSS", "Vitest", "Gemini AI SDK", "MediaRecorder API"],
+    searchTitle: {
+      en: "IELTS Mock Test & AI Platform",
+      vi: "IELTS Mock Test & AI Platform – Thi thử & Chấm điểm AI",
+    },
+    searchSubtitle: {
+      en: "React.js · Vite · Gemini AI SDK · MediaRecorder API",
+      vi: "React.js · Vite · Gemini AI SDK · Thu âm Speaking & Sóng âm",
     },
     accent: "linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(168, 85, 247, 0.14))",
     preview: "/khoazandev/project-ielts.png",
@@ -441,6 +518,7 @@ npm run dev`,
   {
     slug: "axiom",
     title: "Axiom – Enterprise Meeting OS",
+    featured: false,
     category: {
       en: "Full-Stack DX-OS · WebRTC & AI",
       vi: "Full-Stack DX-OS · WebRTC & AI",
@@ -456,6 +534,33 @@ npm run dev`,
     tagline: {
       en: "High-security on-premise Digital Enterprise Operating System for disciplined, AI-assisted WebRTC meetings.",
       vi: "Hệ điều hành phòng họp doanh nghiệp on-premise bảo mật cao tích hợp LiveKit WebRTC, Agenda Gate và AI trích xuất biên bản.",
+    },
+    cardDesc: {
+      en: "On-premise enterprise meeting OS with Next.js 16, FastAPI, LiveKit WebRTC camera effects, Agenda Gates, and AI pipelines.",
+      vi: "Hệ điều hành phòng họp on-premise với Next.js 16, FastAPI, LiveKit WebRTC làm mờ/nền ảo camera, Agenda Gate & AI.",
+    },
+    cardHighlights: [
+      {
+        en: "LiveKit WebRTC with camera blur & virtual backgrounds",
+        vi: "LiveKit WebRTC kèm làm mờ & nền ảo camera thời gian thực",
+      },
+      {
+        en: "Live RAG overview, STT translation & task extractors",
+        vi: "Live RAG overview, dịch STT & AI trích xuất task/quyết định",
+      },
+      {
+        en: "35 automated backend tests & Docker/K8s deployment",
+        vi: "35 bài test backend tự động & triển khai Docker/K8s",
+      },
+    ],
+    tech: ["Next.js", "TypeScript", "TailwindCSS", "Zustand", "FastAPI", "LiveKit"],
+    searchTitle: {
+      en: "Axiom – Enterprise Meeting OS",
+      vi: "Axiom – Hệ điều hành Phòng họp Doanh nghiệp",
+    },
+    searchSubtitle: {
+      en: "Next.js 16 · FastAPI · LiveKit WebRTC · Live RAG · Camera Effects",
+      vi: "Next.js 16 · FastAPI · LiveKit WebRTC · Live RAG · Hiệu ứng Camera",
     },
     accent: "linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(16, 185, 129, 0.08))",
     github: "https://github.com/khoazandev/Axiom-meeting-protocol",
@@ -629,6 +734,7 @@ cd src/frontend && npm run dev`,
   {
     slug: "interviewbridge-ai",
     title: "InterviewBridge AI – Bilingual Copilot",
+    featured: false,
     category: {
       en: "Desktop App · CLI · Agent Skill",
       vi: "App Desktop · CLI · Agent Skill",
@@ -644,6 +750,33 @@ cd src/frontend && npm run dev`,
     tagline: {
       en: "Open-source real-time bilingual (EN → VI) AI interview assistant, desktop app, npx CLI, and Agent Skill strictly grounded in your CV + JD.",
       vi: "Trợ lý phỏng vấn song ngữ Anh → Việt thời gian thực gồm app Windows, npx CLI và Agent Skill bám sát 100% CV + JD ứng viên.",
+    },
+    cardDesc: {
+      en: "Real-time bilingual (EN → VI) AI interview copilot, Electron desktop app, npx CLI & Agent Skill grounded in candidate CV + JD.",
+      vi: "Trợ lý phỏng vấn song ngữ (EN → VI) gồm app desktop Electron, npx CLI & Agent Skill bám sát CV + JD với dịch GPU offline.",
+    },
+    cardHighlights: [
+      {
+        en: "Offline GPU CTranslate2 (faster-whisper + NLLB-200) & VAD",
+        vi: "GPU CTranslate2 offline (faster-whisper + NLLB-200) & VAD",
+      },
+      {
+        en: "0ms 31-intent HR playbook & CV/JD-grounded B1 responses",
+        vi: "Playbook 31 tình huống HR 0ms & gợi ý B1 bám sát CV/JD",
+      },
+      {
+        en: "Windows .exe installer (v1.0), npx CLI & Agent Skill",
+        vi: "Bộ cài Windows .exe (v1.0), npx CLI & Agent Skill",
+      },
+    ],
+    tech: ["Electron", "Node.js", "Python", "CTranslate2", "Gemini AI SDK", "llama.cpp"],
+    searchTitle: {
+      en: "InterviewBridge AI – Bilingual Copilot",
+      vi: "InterviewBridge AI – Trợ lý Phỏng vấn Song ngữ",
+    },
+    searchSubtitle: {
+      en: "Electron · GPU CTranslate2 · Gemini AI SDK · npx CLI · v1.0.0",
+      vi: "Electron · GPU CTranslate2 · Gemini AI SDK · npx CLI · Phỏng vấn CV+JD · v1.0",
     },
     accent: "linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.12))",
     github: "https://github.com/khoazandev/InterviewBridge-AI",
@@ -814,6 +947,7 @@ cd InterviewBridge-AI
   {
     slug: "multi-agent-cli",
     title: "Multi Agent CLI – Rust Workbench",
+    featured: false,
     category: {
       en: "Systems Tooling · Rust Desktop",
       vi: "Công cụ Hệ thống · Rust Desktop",
@@ -829,6 +963,33 @@ cd InterviewBridge-AI
     tagline: {
       en: "Native Rust Windows desktop manager and Ubuntu WSL Herdr workbench for orchestrating multiple isolated AI coding CLI sessions side by side.",
       vi: "Ứng dụng desktop Windows bằng Rust thuần kết hợp workbench Herdr trên Ubuntu WSL giúp chạy song song nhiều phiên AI coding CLI độc lập.",
+    },
+    cardDesc: {
+      en: "Native Rust (eframe) Windows desktop app & Ubuntu WSL Herdr workbench for isolated multi-account AI CLI sessions.",
+      vi: "App desktop Windows viết bằng Rust (eframe) & workbench Herdr trên Ubuntu WSL chạy song song nhiều phiên AI CLI độc lập.",
+    },
+    cardHighlights: [
+      {
+        en: "Rust desktop UI with drag-and-drop repo & account manager",
+        vi: "App Rust kéo-thả repo, gom nhóm tài khoản & mở Terminal",
+      },
+      {
+        en: "Isolated per-project history resume & shared skills",
+        vi: "Tách biệt lịch sử hội thoại từng dự án & dùng chung skills",
+      },
+      {
+        en: "SHA-256 pinned Herdr/Go setup & Windows/WSL v1.0 release",
+        vi: "Cài đặt Herdr/Go kiểm tra SHA-256 & bản v1.0 Windows/WSL",
+      },
+    ],
+    tech: ["Rust", "eframe", "Go", "Python", "WSL / Herdr", "PowerShell"],
+    searchTitle: {
+      en: "Multi Agent CLI – Rust Workbench",
+      vi: "Multi Agent CLI – App Rust & Workbench WSL",
+    },
+    searchSubtitle: {
+      en: "Rust (eframe) · Go · WSL Herdr · Multi-Project Agent Manager · v1.0.0",
+      vi: "Rust (eframe) · Go · WSL Herdr · Quản lý đa phiên Agent · v1.0",
     },
     accent: "linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(59, 130, 246, 0.1))",
     github: "https://github.com/khoazandev/multi-agent-cli",
@@ -999,6 +1160,7 @@ agy-herdr-projects --history api`,
   {
     slug: "wordpress-agent-skills",
     title: "WordPress Agent Skills – Agency Pack",
+    featured: false,
     category: {
       en: "Developer Tooling · Agent Skills",
       vi: "Developer Tooling · Agent Skills",
@@ -1014,6 +1176,33 @@ agy-herdr-projects --history api`,
     tagline: {
       en: "Multi-agent WordPress & Flatsome agency skill pack with an atomic Node.js ESM CLI installer for Antigravity, Claude Code, and Codex.",
       vi: "Bộ 5 Agent Skill chuẩn agency WordPress & Flatsome kèm trình cài đặt Node.js ESM nguyên tử cho Antigravity, Claude Code và Codex.",
+    },
+    cardDesc: {
+      en: "Multi-agent WordPress & Flatsome agency skill pack for Antigravity, Claude Code & Codex with an atomic Node.js CLI.",
+      vi: "Bộ 5 Agent Skill cho agency WordPress & Flatsome trên Antigravity, Claude Code, Codex kèm CLI cài đặt Node.js ESM nguyên tử.",
+    },
+    cardHighlights: [
+      {
+        en: "5 skills: Flatsome CSS, UX Builder & handover packaging",
+        vi: "5 skill Flatsome CSS, UX Builder & đóng gói bàn giao",
+      },
+      {
+        en: "Atomic npx CLI with --dry-run, backup & --uninstall",
+        vi: "CLI npx an toàn với --dry-run, tự backup & --uninstall",
+      },
+      {
+        en: "Automated test matrix, multi-OS CI & EN/VI documentation",
+        vi: "Bộ test tự động, CI đa hệ điều hành & tài liệu EN/VI",
+      },
+    ],
+    tech: ["Node.js", "JavaScript", "PHP", "WordPress", "Flatsome", "CI/CD"],
+    searchTitle: {
+      en: "WordPress Agent Skills – Agency Pack",
+      vi: "WordPress Agent Skills – Bộ Skill Chuẩn Agency",
+    },
+    searchSubtitle: {
+      en: "Node.js ESM · PHP · Flatsome · Atomic npx CLI · Multi-OS CI",
+      vi: "Node.js ESM · PHP · Flatsome · CLI npx nguyên tử · CI đa hệ điều hành",
     },
     accent: "linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(168, 85, 247, 0.1))",
     github: "https://github.com/khoazandev/Wordpress-agent-skills",
@@ -1179,6 +1368,7 @@ npx github:khoazandev/Wordpress-agent-skills --agents=antigravity,claude,codex`,
   {
     slug: "novacart",
     title: "NovaCart – E-Commerce Platform",
+    featured: false,
     category: {
       en: "Frontend SPA · E-Commerce",
       vi: "Frontend SPA · Thương mại điện tử",
@@ -1194,6 +1384,33 @@ npx github:khoazandev/Wordpress-agent-skills --agents=antigravity,claude,codex`,
     tagline: {
       en: "Zero-backend React + Vite e-commerce frontend featuring dynamic filtering, persistent reducer cart, validated checkout, and Admin CRUD.",
       vi: "Website thương mại điện tử React + Vite thuần client với bộ lọc động, giỏ hàng useReducer bền vững, thanh toán chuẩn form và trang Admin CRUD.",
+    },
+    cardDesc: {
+      en: "Modern React + Vite e-commerce frontend featuring dynamic product filtering, persistent cart, validated checkout, and Admin Dashboard.",
+      vi: "Nền tảng e-commerce React + Vite với bộ lọc sản phẩm động, giỏ hàng lưu trữ bền vững, thanh toán chuẩn form và trang Admin.",
+    },
+    cardHighlights: [
+      {
+        en: "Search, category filtering, sorting & product detail views",
+        vi: "Tìm kiếm, lọc danh mục, sắp xếp & trang chi tiết sản phẩm",
+      },
+      {
+        en: "Context API + useReducer cart & localStorage persistence",
+        vi: "Giỏ hàng Context API + useReducer lưu trữ localStorage",
+      },
+      {
+        en: "Admin CRUD dashboard, protected routes & form validation",
+        vi: "Dashboard Admin CRUD, phân quyền route & kiểm tra checkout",
+      },
+    ],
+    tech: ["React.js", "Vite", "React Router", "Context API", "CSS3"],
+    searchTitle: {
+      en: "NovaCart – E-Commerce Platform",
+      vi: "NovaCart – Nền tảng Thương mại Điện tử",
+    },
+    searchSubtitle: {
+      en: "React.js · Vite · Context API + useReducer · Admin Dashboard",
+      vi: "React.js · Vite · Context API + useReducer · Trang quản trị Admin",
     },
     accent: "linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(59, 130, 246, 0.08))",
     github: "https://github.com/khoazandev/NovaCart",
@@ -1348,6 +1565,7 @@ npm run preview`,
   {
     slug: "smarthire-backend",
     title: "SmartHire – Enterprise Backend API",
+    featured: false,
     category: {
       en: "Backend Microservice-Ready · Java",
       vi: "Backend Doanh nghiệp · Java",
@@ -1363,6 +1581,33 @@ npm run preview`,
     tagline: {
       en: "Spring Boot 3 + Spring Security 6 ATS backend powering SmartHire with JWT rotation, rate limiting, AI CV parsing, and PostgreSQL.",
       vi: "Hệ thống Backend Spring Boot 3 + Spring Security 6 cho SmartHire với JWT, chống brute-force, AI bóc tách CV và PostgreSQL.",
+    },
+    cardDesc: {
+      en: "Spring Boot backend powering SmartHire ATS with JWT auth, RBAC access control, job/candidate APIs, and Dockerized deployment.",
+      vi: "Hệ thống Backend Spring Boot cho SmartHire ATS với xác thực JWT, phân quyền RBAC, API việc làm/ứng viên và triển khai Docker.",
+    },
+    cardHighlights: [
+      {
+        en: "Spring Security 6, JWT auth & RBAC access control",
+        vi: "Spring Security 6, xác thực JWT & phân quyền RBAC",
+      },
+      {
+        en: "Layered REST APIs for jobs, candidates & CV parsing",
+        vi: "RESTful API phân lớp cho việc làm, ứng viên & CV parsing",
+      },
+      {
+        en: "Rate limiting, JUnit 5/Mockito tests & Docker Compose",
+        vi: "Rate limiting, unit test JUnit 5/Mockito & Docker Compose",
+      },
+    ],
+    tech: ["Java", "Spring Boot", "Spring Security", "PostgreSQL", "Docker"],
+    searchTitle: {
+      en: "SmartHire – Enterprise Backend API",
+      vi: "SmartHire – Hệ thống Backend Enterprise API",
+    },
+    searchSubtitle: {
+      en: "Java · Spring Boot · Spring Security · JWT & RBAC",
+      vi: "Java · Spring Boot · Spring Security · Xác thực JWT & RBAC",
     },
     accent: "linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(0, 255, 136, 0.08))",
     github: "https://github.com/khoazandev/smart-hire-backend",
@@ -1526,4 +1771,9 @@ docker-compose up -d --build`,
 export function getProjectDetail(slug: string | null): ProjectDetail | undefined {
   if (!slug) return undefined;
   return PROJECT_DETAILS.find((p) => p.slug === slug);
+}
+
+export function filterProjectsByTech(tech: string): ProjectDetail[] {
+  if (tech === "All") return PROJECT_DETAILS;
+  return PROJECT_DETAILS.filter((p) => p.tech.includes(tech));
 }
