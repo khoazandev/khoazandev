@@ -516,6 +516,238 @@ npm run dev`,
     ],
   },
   {
+    slug: "procon-2026",
+    title: "HEXUDON – Procon 2026 Rust Solver",
+    featured: false,
+    category: {
+      en: "Competitive Systems · Pure Rust Solver",
+      vi: "Hệ thống & Thuật toán · Rust thuần",
+    },
+    status: {
+      en: "MIT Open Source · 192 Tests",
+      vi: "Mã nguồn mở MIT · 192 Tests",
+    },
+    role: {
+      en: "Systems & Algorithm Dev · Nov – Dec 2026",
+      vi: "Systems & Algorithm Dev · 11 – 12/2026",
+    },
+    tagline: {
+      en: "Zero-dependency pure Rust solver for Procon Vietnam 2026 / NAPROCK 18 (HEXUDON) featuring multi-day matheuristics, 2-PC TCP clustering, and live match automation.",
+      vi: "Bộ giải Rust thuần (không crate ngoài) cho đề thi đối kháng HEXUDON – Procon Việt Nam 2026 / NAPROCK 18 với matheuristic đa ngày, cụm 2 máy TCP và tự động hóa ngày thi.",
+    },
+    cardDesc: {
+      en: "Pure Rust (zero external crates) fleet-routing solver for Procon Vietnam 2026 / NAPROCK 18 with ALNS/SA, Chokudai beam search, 2-day lookahead, and 2-PC LAN clustering.",
+      vi: "Bộ giải Rust thuần (không crate ngoài) cho Procon Việt Nam 2026 / NAPROCK 18 với ALNS/SA, tìm kiếm chùm Chokudai, xem trước 2 ngày và cụm 2 máy qua LAN TCP.",
+    },
+    cardHighlights: [
+      {
+        en: "Zero external crates (~74K LOC, 83 modules, 192 unit tests)",
+        vi: "Rust std thuần không crate ngoài (~74K dòng, 83 module, 192 test)",
+      },
+      {
+        en: "ALNS/SA, Held-Karp VRP, Chokudai beam & 2-day robust lookahead",
+        vi: "ALNS/SA, Held-Karp VRP, Chokudai beam & xem trước 2 ngày chống kẹt",
+      },
+      {
+        en: "2-PC TCP LAN cluster, 2-phase live client & 7/7 crash-free games",
+        vi: "Cụm 2 máy LAN TCP, client nộp 2 pha & 7/7 ván thi thật không crash",
+      },
+    ],
+    tech: ["Rust", "Multi-threading", "TCP Cluster", "ALNS / SA", "PowerShell", "Python"],
+    searchTitle: {
+      en: "HEXUDON – Procon 2026 Rust Solver",
+      vi: "HEXUDON – Bộ giải Rust Procon 2026 / NAPROCK 18",
+    },
+    searchSubtitle: {
+      en: "Pure Rust (0 Crates) · ALNS/SA · 2-PC TCP Cluster · Procon VN 2026",
+      vi: "Rust thuần (0 crate) · ALNS/SA · Cụm 2 máy TCP · Procon VN 2026",
+    },
+    accent: "linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(239, 68, 68, 0.12))",
+    github: "https://github.com/khoazandev/Procon-2026",
+    metrics: [
+      { value: "0 Crates", label: { en: "Pure Rust std (~74K LOC)", vi: "Rust std thuần (~74K dòng)" } },
+      { value: "192 Tests", label: { en: "Verified Rust Unit Suite", vi: "Bộ Unit Test Rust đạt chuẩn" } },
+      { value: "2-PC Cluster", label: { en: "Binary TCP LAN Workers", vi: "Cụm 2 máy TCP qua LAN" } },
+      { value: "7/7 Stable", label: { en: "Crash-Free Live Matches", vi: "Ván thi thật ổn định 0 crash" } },
+    ],
+    problem: {
+      en: "In the Procon Vietnam 2026 / NAPROCK 18 HEXUDON head-to-head task, teams coordinate patrol (udon-collecting) and refuel agents on a congested hex grid under tight per-day deadlines — maximizing distinct match brands, daily brands, total udon servings, and response speed without dropping a single brand.",
+      vi: "Trong đề đối kháng HEXUDON của Procon Việt Nam 2026 / NAPROCK 18, đội thi phải điều phối xe tuần tra (thu udon) và xe tiếp nhiên liệu trên lưới lục giác có tắc đường động dưới hạn thời gian chặt mỗi ngày — tối ưu lần lượt thương hiệu cả trận, thương hiệu theo ngày, tổng udon và thời gian phản hồi.",
+    },
+    solution: {
+      en: "Engineered a zero-dependency pure Rust solver (~74K LOC across 83 modules) combining role-race fleet allocation, multi-island ALNS/SA, Held-Karp bitmask VRP, Chokudai beam search, exact set-packing stitching, and robust 3-scenario 2-day lookahead — backed by a 2-PC TCP worker cluster, a 2-phase live client, and offline LAN contest scripts.",
+      vi: "Xây dựng bộ giải Rust thuần không dùng crate ngoài (~74K dòng, 83 module) kết hợp đua vai đội xe, ALNS/SA đa đảo, Held-Karp bitmask VRP, tìm kiếm chùm Chokudai, ghép cột tối ưu và xem trước 2 ngày 3 kịch bản — đi kèm cụm worker 2 máy qua TCP, client live nộp 2 pha và bộ script thi đấu LAN.",
+    },
+    features: [
+      {
+        title: { en: "Multi-Stage Matheuristic & Role Race", vi: "Matheuristic Đa tầng & Đua vai Đội xe" },
+        desc: {
+          en: "Parallel role-race with fuel-horizon feasibility checks, Blitz/Balanced/Eco seeds, 16-thread island ALNS/SA, Held-Karp VRP, Chokudai beam column generation, and ExactSetPackingStitcher.",
+          vi: "Đua vai song song kèm kiểm tra khả thi nhiên liệu toàn trận, khởi tạo Blitz/Balanced/Eco, ALNS/SA đa đảo 16 luồng, Held-Karp VRP, sinh cột Chokudai beam và bộ ghép ExactSetPackingStitcher.",
+        },
+      },
+      {
+        title: { en: "Robust 2-Day Lookahead & Udon Refit", vi: "Xem trước 2 ngày Chống kẹt & Udon Refit" },
+        desc: {
+          en: "Evaluates end-of-day states across forecast, congested worst-case, and step-slack scenarios to protect next-day brands, plus terminal udon refit (+61 udon across 4-team VN maps with 0 brand loss).",
+          vi: "Đánh giá trạng thái cuối ngày trên 3 kịch bản (dự báo, tắc nghẽn xấu nhất, biên bước đi) để bảo toàn thương hiệu ngày sau, kết hợp udon refit (+61 udon trên 4 bản đồ VN, 0 mất thương hiệu).",
+        },
+      },
+      {
+        title: { en: "2-PC LAN TCP Cluster & Engine Guard", vi: "Cụm 2 máy LAN TCP & Bộ bảo vệ Thương hiệu" },
+        desc: {
+          en: "Custom binary TCP protocol (port 9737, FNV-1a checksum) streaming day broadcasts, remote Chokudai beam columns, and next-day oracles (+3.2 daily brands on final_m1, +105 udon on VN benchmarks) plus optional external engine routing with brand-guard fallback.",
+          vi: "Giao thức nhị phân TCP tự thiết kế (cổng 9737, checksum FNV-1a) phát trạng thái ngày, nhận cột tuyến và điểm oracle từ máy 2 (+3,2 thương hiệu ngày trên final_m1, +105 udon đề VN), kèm phân tuyến engine ngoài có bộ bảo vệ thương hiệu.",
+        },
+      },
+      {
+        title: { en: "2-Phase Live Client, Arena & A/B Bench Gate", vi: "Client Nộp 2 pha, Đấu trường & Cổng A/B" },
+        desc: {
+          en: "Submits a <5 ms Blitz baseline immediately while solving in parallel with safe retry backoff and 220 ms poll-rate floors, alongside a built-in JP/VN local server, A/B benchmark gate, and one-click LAN contest scripts.",
+          vi: "Nộp ngay phương án Blitz <5 ms ở Phase 1 trong khi luồng chính tiếp tục tối ưu song song với retry an toàn và sàn thăm dò 220 ms, kèm server giả lập JP/VN cục bộ, cổng benchmark A/B và script ngày thi.",
+        },
+      },
+    ],
+    architectureFlow: [
+      {
+        node: "Role Race & Seeds",
+        detail: { en: "Fuel Horizon · Blitz / Balanced / Eco (<5 ms)", vi: "Chọn vai & kiểm tra xăng · Seed <5 ms" },
+      },
+      {
+        node: "Matheuristic Core",
+        detail: { en: "16-Thread ALNS/SA · HK-VRP · Chokudai Beam", vi: "ALNS/SA 16 luồng · HK-VRP · Chokudai Beam" },
+      },
+      {
+        node: "2-PC TCP Cluster",
+        detail: { en: "Remote Beam Columns & Next-Day Oracles", vi: "Cột tuyến & Oracle ngày sau từ Máy 2" },
+      },
+      {
+        node: "2-Day Robust + Live",
+        detail: { en: "Udon Refit · Brand Guard · 2-Phase Submit", vi: "Udon Refit · Bảo vệ thương hiệu · Nộp 2 pha" },
+      },
+    ],
+    stack: [
+      {
+        layer: { en: "Core Solver & Concurrency", vi: "Nhân giải thuật & Song song" },
+        tech: "Rust (Edition 2021, Pure std) · std::thread::scope · Fat LTO",
+        reason: {
+          en: "Zero third-party crate dependencies for deterministic offline builds, maximum throughput with target-cpu=native and fat LTO, and multi-threaded search up to 16 threads.",
+          vi: "Không phụ thuộc bất kỳ crate ngoài nào giúp build ngoại tuyến hoàn toàn ổn định, đạt hiệu năng tối đa với fat LTO + target-cpu=native và tìm kiếm đa luồng 16 thread.",
+        },
+      },
+      {
+        layer: { en: "Cluster & Live Protocol", vi: "Cụm 2 máy & Giao thức Live" },
+        tech: "Raw TCP Binary Framing (FNV-1a) · HTTP/HTTPS Match Clients",
+        reason: {
+          en: "Low-overhead LAN binary framing (4 MiB max payload) for 2-PC prewarming and remote columns, paired with dual JP/VN server clients honoring strict deadlines and rate limits.",
+          vi: "Đóng khung nhị phân LAN siêu nhẹ cho cụm 2 máy và hai client JP/VN tuân thủ chặt hạn chót nộp bài cùng giới hạn tần suất gọi API.",
+        },
+      },
+      {
+        layer: { en: "Benchmarking & Contest Ops", vi: "Benchmark & Vận hành Ngày thi" },
+        tech: "PowerShell · Bash · Python (stdlib) · Multi-Agent Workflow",
+        reason: {
+          en: "Reproducible A/B gate scripts (gate.sh, gatesum.py), local live smoke harness, one-click LAN contest scripts (THI.bat), and disciplined LLM-assisted research guardrails.",
+          vi: "Bộ script đo A/B tái lập được (gate.sh, gatesum.py), bài test live cục bộ, bộ chạy ngày thi LAN một chạm và quy trình nghiên cứu có kiểm chứng.",
+        },
+      },
+    ],
+    engineeringHighlights: [
+      {
+        en: "Zero external crates across 83 Rust modules (~74,300 LOC) and 192 unit tests — including custom JSON parser, hex-grid simulator, HTTP/TCP transport, local mock server, and benchmark arena.",
+        vi: "Viết thuần Rust std không dùng crate ngoài trên 83 module (~74.300 dòng code) và 192 unit test — tự cài đặt cả bộ phân tích JSON, mô phỏng lưới lục giác, giao vận HTTP/TCP, server giả lập và đấu trường benchmark.",
+      },
+      {
+        en: "Ran all 7 official Procon Vietnam 2026 live matches (2026-12-10) with zero solver crashes, zero score verification mismatches, and uninterrupted 2-PC LAN worker sync on both 8-day matches (192/192 daily brands).",
+        vi: "Vận hành trọn vẹn 7/7 ván thi chính thức Procon Việt Nam 2026 (10/12/2026) không crash, khớp điểm xác thực 100% với server và giữ trọn 192/192 thương hiệu ngày ở cả hai ván 8 ngày chạy cụm 2 máy.",
+      },
+      {
+        en: "Achieved 157.9 avg daily brands on Procon 37 final_m1 with the 2-PC cluster (reaching ≥159 Tokyo KOSEN champion level in 3/7 runs) and ranked #1 or #2 across all 16 simulated 8-team VN contest maps.",
+        vi: "Đạt trung bình 157,9 thương hiệu ngày trên bản đồ chung kết final_m1 bằng cụm 2 máy (chạm mốc ≥159 của đội vô địch Tokyo KOSEN ở 3/7 lượt) và xếp hạng #1 hoặc #2 trên cả 16 bản đồ mô phỏng 8 đội vòng VN.",
+      },
+    ],
+    prerequisites: [
+      {
+        en: "Rustup toolchain stable-x86_64-pc-windows-gnu & LLVM-MinGW UCRT (Windows) or standard Rust cargo",
+        vi: "Rustup toolchain stable-x86_64-pc-windows-gnu & LLVM-MinGW UCRT (Windows) hoặc cargo chuẩn",
+      },
+      {
+        en: "Python 3 & Bash (for A/B benchmark gates and live-smoke scripts)",
+        vi: "Python 3 & Bash (khi chạy cổng benchmark A/B và kiểm thử live-smoke)",
+      },
+      {
+        en: "Optional: Second LAN machine for 2-PC TCP worker cluster",
+        vi: "Tùy chọn: Máy thứ 2 qua mạng LAN để chạy cụm worker TCP",
+      },
+    ],
+    commands: [
+      {
+        title: { en: "1. Clone, Run 192 Unit Tests & Build Release Binary", vi: "1. Clone, Chạy 192 Unit Tests & Build bản Release" },
+        code: `git clone https://github.com/khoazandev/Procon-2026.git
+cd Procon-2026
+rust_v2\\build.ps1 -Test`,
+        note: {
+          en: "Builds optimized static native binary rust_v2/bin/hexudon.exe with fat LTO and zero external crates.",
+          vi: "Biên dịch file thực thi tĩnh rust_v2/bin/hexudon.exe tối ưu fat LTO + native CPU không cần crate ngoài.",
+        },
+      },
+      {
+        title: { en: "2. Run Local JP Arena Benchmark & Live Smoke Test", vi: "2. Chạy Đấu trường Benchmark & Kiểm thử Server Live" },
+        code: `.\\rust_v2\\bin\\hexudon.exe bench-jp --maps final_m1
+bash tools/bench/live-smoke.sh`,
+      },
+      {
+        title: { en: "3. Connect Machine 2 Worker (Optional 2-PC Cluster)", vi: "3. Kết nối Worker Máy 2 (Cụm 2 máy TCP)" },
+        code: `# On Machine 2 (LAN)
+hexudon worker --connect <PC1_IP>:9737 --threads 16`,
+        note: {
+          en: "Start Machine 1 with --cluster-bind 0.0.0.0:9737 during live matches to stream remote Chokudai beam columns and next-day oracles.",
+          vi: "Khởi chạy máy 1 kèm --cluster-bind 0.0.0.0:9737 khi thi live để nhận cột tuyến và điểm oracle ngày kế tiếp từ máy 2.",
+        },
+      },
+    ],
+    walkthrough: [
+      {
+        title: { en: "Build & Verify Zero-Crate Binary", vi: "Biên dịch & Kiểm thử bộ Unit Test" },
+        desc: {
+          en: "Run rust_v2\\build.ps1 -Test to verify all 192 Rust unit tests and compile the native static executable rust_v2/bin/hexudon.exe.",
+          vi: "Chạy rust_v2\\build.ps1 -Test để kiểm chứng toàn bộ 192 unit test Rust và biên dịch file thực thi rust_v2/bin/hexudon.exe.",
+        },
+      },
+      {
+        title: { en: "Benchmark on Official Procon 37 & VN Mock Maps", vi: "Benchmark trên bản đồ Procon 37 & mô phỏng VN" },
+        desc: {
+          en: "Execute hexudon bench-jp --maps final_m1 or run tools/bench/gate.sh to compare candidate builds against baselines with early brand-loss detection.",
+          vi: "Chạy hexudon bench-jp --maps final_m1 hoặc tools/bench/gate.sh để đối chứng A/B hai bản build và phát hiện sớm lỗi mất thương hiệu.",
+        },
+      },
+      {
+        title: { en: "Simulate Live Match Flow Locally", vi: "Giả lập luồng thi đấu Live cục bộ" },
+        desc: {
+          en: "Run tools/bench/live-smoke.sh to spin up the built-in mock match server and verify 2-phase submission, margin deadlines, and score parity.",
+          vi: "Chạy tools/bench/live-smoke.sh để dựng server thi giả lập cục bộ và kiểm tra nộp bài 2 pha, biên thời gian và khớp điểm.",
+        },
+      },
+      {
+        title: { en: "Scale to 2-PC LAN Cluster & Contest Automation", vi: "Mở rộng cụm 2 máy LAN & Chạy ngày thi" },
+        desc: {
+          en: "Configure tools/contest/contest.local.json from the template, launch hexudon worker on Machine 2, and start live matches via THI.bat or hexudon play.",
+          vi: "Tạo tools/contest/contest.local.json từ file mẫu, khởi động hexudon worker trên máy 2 và chạy trận thật qua THI.bat hoặc hexudon play.",
+        },
+      },
+    ],
+    tips: [
+      {
+        en: "Never build or run tests while executing timed A/B benchmarks — CPU contention skews real-time solver budgets.",
+        vi: "Không build hoặc chạy test song song khi đang đo benchmark A/B theo thời gian thực để tránh tranh chấp CPU làm lệch kết quả.",
+      },
+      {
+        en: "An external planner (e.g., Akashi C013, not bundled due to upstream license) can optionally be plugged in via --engine <EXE> with built-in brand-guard fallback.",
+        vi: "Có thể gắn thêm engine ngoài (ví dụ C013 của Akashi, không đóng gói sẵn do bản quyền) qua cờ --engine <EXE> kèm cơ chế tự bảo vệ thương hiệu.",
+      },
+    ],
+  },
+  {
     slug: "axiom",
     title: "Axiom – Enterprise Meeting OS",
     featured: false,

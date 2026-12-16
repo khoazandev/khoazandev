@@ -174,7 +174,7 @@ export const translations: Record<Locale, Record<string, string>> = {
       "React.js, Next.js, TypeScript, TailwindCSS, Redux Toolkit, Zustand, React Hook Form, Zod, Axios, RESTful APIs, Figma (pixel-perfect slicing), Vitest, and Google Gemini AI SDK.",
     "chat.q.projects": "Top Projects?",
     "chat.a.projects":
-      "Flagships: 1) SmartHire (Next.js + TS + Zustand Kanban & CV Builder) & 2) IELTS_WEB (React + Vite + Gemini AI SDK). Recent builds: Axiom (Next.js 16 + LiveKit WebRTC + Live RAG), InterviewBridge AI (EN → VI AI mock interview practice app — Electron + offline GPU CTranslate2 + CLI), Multi Agent CLI (Rust + WSL Herdr), and WordPress Agent Skills.",
+      "Flagships: 1) SmartHire (Next.js + TS + Zustand Kanban & CV Builder) & 2) IELTS_WEB (React + Vite + Gemini AI SDK). Recent builds: HEXUDON (Procon 2026 pure Rust solver with 0 crates, ALNS/SA & 2-PC TCP cluster), Axiom (Next.js 16 + LiveKit WebRTC + Live RAG), InterviewBridge AI (EN → VI AI mock interview practice app — Electron + offline GPU CTranslate2 + CLI), Multi Agent CLI (Rust + WSL Herdr), and WordPress Agent Skills.",
     "chat.q.contact": "Contact & CV?",
     "chat.a.contact":
       "Email: levankhoa2004@gmail.com · Phone: 0766 772 215 · LinkedIn: linkedin.com/in/khoazandev.",
@@ -351,7 +351,7 @@ export const translations: Record<Locale, Record<string, string>> = {
       "React.js, Next.js, TypeScript, TailwindCSS, Redux Toolkit, Zustand, React Hook Form, Zod, Axios, RESTful API, Figma (chuyển đổi pixel-perfect), Vitest, Google Gemini AI SDK và SEO On-page.",
     "chat.q.projects": "Dự án nổi bật?",
     "chat.a.projects":
-      "Dự án trọng điểm: 1) SmartHire (Next.js + TS + Zustand Kanban & CV Builder) & 2) IELTS_WEB (React + Vite + Gemini AI SDK). Dự án mới: Axiom (Next.js 16 + LiveKit WebRTC + Live RAG), InterviewBridge AI (công cụ luyện phỏng vấn song ngữ EN → VI với AI — Electron + GPU CTranslate2 offline + CLI), Multi Agent CLI (Rust + WSL Herdr) & WordPress Agent Skills.",
+      "Dự án trọng điểm: 1) SmartHire (Next.js + TS + Zustand Kanban & CV Builder) & 2) IELTS_WEB (React + Vite + Gemini AI SDK). Dự án mới: HEXUDON (bộ giải Rust thuần Procon 2026 không crate ngoài, ALNS/SA & cụm 2 máy TCP), Axiom (Next.js 16 + LiveKit WebRTC + Live RAG), InterviewBridge AI (công cụ luyện phỏng vấn song ngữ EN → VI với AI — Electron + GPU CTranslate2 offline + CLI), Multi Agent CLI (Rust + WSL Herdr) & WordPress Agent Skills.",
     "chat.q.contact": "Liên hệ & Tải CV?",
     "chat.a.contact":
       "Email: levankhoa2004@gmail.com · SĐT: 0766 772 215 · LinkedIn: linkedin.com/in/khoazandev.",

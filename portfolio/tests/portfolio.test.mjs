@@ -162,7 +162,11 @@ test("preloader skips on prefers-reduced-motion and repeat visits in session", (
 
 test("project single source of truth has complete data, valid assets, and working filters", () => {
   const projects = projectsMod.PROJECT_DETAILS;
-  assert.equal(projects.length, 8);
+  assert.equal(projects.length, 9);
+  assert.equal(
+    projectsMod.getProjectDetail("procon-2026")?.github,
+    "https://github.com/khoazandev/Procon-2026",
+  );
 
   const slugs = new Set();
   for (const p of projects) {

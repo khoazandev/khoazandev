@@ -17,13 +17,14 @@
 
 - **Frontend:** TypeScript, React, Next.js (App Router & Static Export), Tailwind CSS, Framer Motion, Zustand, Redux Toolkit, React Hook Form + Zod
 - **Backend & Data:** Java / Spring Boot (Spring Security, JWT, RBAC), FastAPI, Node.js, PostgreSQL, MySQL, RESTful APIs
-- **Desktop, Systems & Tooling:** Electron, Rust (`eframe`), Python, Docker, GitHub Actions, Vite / Vitest, WordPress / Flatsome
+- **Desktop, Systems & Tooling:** Electron, Rust (`std`, `eframe`), Python, Docker, GitHub Actions, Vite / Vitest, WordPress / Flatsome
 
 ---
 
 ## Featured Projects
 
 - **SmartHire** ([Web](https://github.com/khoazandev/smart-hire-web) · [Backend](https://github.com/khoazandev/smart-hire-backend) · [Live Demo](https://khoazandev.github.io/smart-hire-web/)) — Full-stack recruitment & ATS platform pairing a Next.js/TypeScript Kanban pipeline and live CV Builder with a Spring Boot 3 JWT/RBAC REST API.
+- **HEXUDON — Procon 2026** ([Repo](https://github.com/khoazandev/Procon-2026)) — Zero-dependency pure Rust solver (~74K LOC, 192 tests) for Procon Vietnam 2026 / NAPROCK 18 with ALNS/SA, Chokudai beam search, 2-day robust lookahead, 2-PC TCP LAN clustering, and 2-phase live match automation.
 - **WordPress Agent Skills** ([Repo](https://github.com/khoazandev/Wordpress-agent-skills)) — Multi-agent WordPress & Flatsome agency skill pack (5 skills) shipped with an atomic Node.js ESM `npx` installer, conflict backups, and multi-OS CI.
 - **Multi Agent CLI** ([Repo](https://github.com/khoazandev/multi-agent-cli) · [Release](https://github.com/khoazandev/multi-agent-cli/releases/latest)) — Native Rust (`eframe`) Windows desktop manager and Ubuntu WSL Herdr workbench for running isolated multi-account AI coding CLI sessions.
 - **IELTS_WEB** ([Repo](https://github.com/khoazandev/IELTS_WEB) · [Live Demo](https://khoazandev.github.io/IELTS_WEB/)) — Split-pane React + Vite computer-delivered IELTS mock-exam SPA with browser Speaking recording (`MediaRecorder`) and Gemini AI Writing feedback.

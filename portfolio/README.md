@@ -20,7 +20,7 @@ Static-exported, bilingual (`EN`/`VI`) developer portfolio and engineering case-
 ## Key Features
 
 - **Portfolio Landing Page (`app/page.tsx`):** Hero, work experience timeline, tech-filterable projects grid (`PROJECT_FILTER_TECHS`), skills matrix, education & awards, and a client-side `mailto:` contact section.
-- **Static Case-Study Pages (`app/projects/[slug]/page.tsx`):** Dedicated SSG pages (`dynamicParams = false`) for 8 projects with Overview (Challenge/Solution, KPI metrics, capabilities), Architecture (data flow, tech stack & rationale, engineering highlights), and copyable Setup & Walkthrough sections. Public repos link to GitHub; private repos display a non-linked **Private Repository** badge.
+- **Static Case-Study Pages (`app/projects/[slug]/page.tsx`):** Dedicated SSG pages (`dynamicParams = false`) for 9 projects with Overview (Challenge/Solution, KPI metrics, capabilities), Architecture (data flow, tech stack & rationale, engineering highlights), and copyable Setup & Walkthrough sections. Public repos link to GitHub; private repos display a non-linked **Private Repository** badge.
 - **Bilingual `EN` / `VI` & Dark / Light Theme:** Persisted via `localStorage` with cross-tab synchronization (`useSyncExternalStore`) and safe in-memory fallback when storage is restricted.
 - **Interactive Navigation & UX:** Bilingual `Ctrl/⌘ + K` command search (`SearchOverlay.tsx`), floating local Q&A widget (`LiveChat.tsx`), reduced-motion-aware session-once preloader (`Preloader.tsx`), canvas `ParticleField`, `TiltCard`, and pointer-fine `CustomCursor`.
 - **Per-Route Social Metadata:** Root and per-project OpenGraph / Twitter Card tags generated statically from `app/lib/metadata.ts`.
@@ -30,7 +30,7 @@ Static-exported, bilingual (`EN`/`VI`) developer portfolio and engineering case-
 ```mermaid
 flowchart TB
     subgraph Data["Single Source of Truth"]
-        PD["app/data/projectDetails.ts<br/>8 Projects · Filters · Slugs"]
+        PD["app/data/projectDetails.ts<br/>9 Projects · Filters · Slugs"]
         I18N["app/i18n.ts<br/>EN / VI Dictionary"]
         META["app/lib/metadata.ts<br/>Root & Per-Project OG/Twitter"]
     end
@@ -74,7 +74,7 @@ portfolio/
 │   │   ├── ThemeProvider.tsx      # Dark/Light external store + meta theme-color
 │   │   └── TiltCard.tsx           # 3D hover tilt container
 │   ├── data/
-│   │   └── projectDetails.ts      # Single source of truth for all 8 projects
+│   │   └── projectDetails.ts      # Single source of truth for all 9 projects
 │   ├── lib/
 │   │   ├── metadata.ts            # Static OG/Twitter metadata builders
 │   │   ├── preloader.ts           # Preloader display & session gating logic

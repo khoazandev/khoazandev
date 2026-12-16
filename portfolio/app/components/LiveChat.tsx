@@ -67,6 +67,8 @@ function LiveChatSession({
       low.includes("dự án") ||
       low.includes("smarthire") ||
       low.includes("ielts") ||
+      low.includes("procon") ||
+      low.includes("hexudon") ||
       low.includes("axiom") ||
       low.includes("interviewbridge") ||
       low.includes("multi-agent") ||
