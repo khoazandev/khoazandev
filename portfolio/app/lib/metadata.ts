@@ -17,6 +17,9 @@ export const ROOT_METADATA: Metadata = {
     template: "%s — Lê Văn Khoa",
   },
   description: OG_DESC,
+  alternates: {
+    canonical: SITE_URL,
+  },
   icons: {
     icon: [{ url: `${SITE_BASE_PATH}/favicon.svg`, type: "image/svg+xml" }],
   },
@@ -46,6 +49,9 @@ export function buildProjectMetadata(project: ProjectDetail): Metadata {
   return {
     title: project.title,
     description,
+    alternates: {
+      canonical: pageUrl,
+    },
     openGraph: {
       type: "article",
       url: pageUrl,

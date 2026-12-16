@@ -1,19 +1,11 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiSearch, FiX, FiArrowUpRight } from "react-icons/fi";
 import { useLocale } from "../i18n";
-import { PROJECT_DETAILS } from "../data/projectDetails";
-
-interface SearchResult {
-  title: string;
-  subtitle: string;
-  section: string;
-  href: string;
-  projectSlug?: string;
-}
+import { buildSearchItems, filterSearchItems } from "../lib/search";
 
 export default function SearchOverlay({
   open,
@@ -46,86 +38,9 @@ export default function SearchOverlay({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, handleClose]);
 
-  const isVi = locale === "vi";
-  const allItems: SearchResult[] = [
-    {
-      title: isVi
-        ? "AdsAgency.vn — Thực tập sinh Thiết kế & Lập trình Web"
-        : "AdsAgency.vn — Web Designer & Frontend Intern",
-      subtitle: isVi
-        ? "07/2026 – 10/2026 · 10+ Website & Landing Page · PageSpeed 85+ · Figma"
-        : "07/2026 – 10/2026 · 10+ Websites · PageSpeed 85+ · Figma",
-      section: t("nav.experience"),
-      href: "#experience",
-    },
-    {
-      title: isVi
-        ? "YOOT Edu — Thực tập sinh Lập trình Frontend"
-        : "YOOT Edu — Frontend Developer Intern",
-      subtitle: isVi
-        ? "04/2026 – 07/2026 · React.js · TypeScript · Redux Toolkit · Lighthouse 88+"
-        : "04/2026 – 07/2026 · React.js · TypeScript · Redux Toolkit · Lighthouse 88+",
-      section: t("nav.experience"),
-      href: "#experience",
-    },
-    ...PROJECT_DETAILS.map((p) => ({
-      title: p.searchTitle[locale],
-      subtitle: p.searchSubtitle[locale],
-      section: t("nav.projects"),
-      href: "#projects",
-      projectSlug: p.slug,
-    })),
-    {
-      title: "React.js / Next.js / TypeScript / TailwindCSS",
-      subtitle: isVi
-        ? "Frontend chuyên sâu & Chuyển đổi Figma chuẩn Pixel-Perfect"
-        : "Frontend & Pixel-Perfect Figma Slicing",
-      section: t("nav.skills"),
-      href: "#skills",
-    },
-    {
-      title: "Redux Toolkit / Zustand / React Hook Form / Zod",
-      subtitle: isVi
-        ? "Quản lý State, Kiểm tra Form & Axios Interceptors"
-        : "State Management, Validation & Axios Interceptors",
-      section: t("nav.skills"),
-      href: "#skills",
-    },
-    {
-      title: isVi
-        ? "Top 16 Olympic Tin học Sinh viên Toàn quốc (OLP)"
-        : "Top 16 National Olympiad in Informatics (OLP)",
-      subtitle: isVi
-        ? "Bảng thi đấu PROCON · Giải thưởng 2025"
-        : "PROCON Division · 2025",
-      section: t("nav.about"),
-      href: "#about",
-    },
-    {
-      title: isVi
-        ? "ĐH HUTECH — Kỹ thuật Phần mềm (2022–2026)"
-        : "HUTECH — Software Engineering (2022–2026)",
-      subtitle: "GPA: 3.3 / 4.0",
-      section: t("nav.about"),
-      href: "#about",
-    },
-    {
-      title: t("contact.title"),
-      subtitle: "levankhoa2004@gmail.com · 0766 772 215",
-      section: t("nav.contact"),
-      href: "#contact",
-    },
-  ];
-
-  const q = query.trim().toLowerCase();
-  const results = q.length > 0
-    ? allItems.filter(
-        (item) =>
-          item.title.toLowerCase().includes(q) ||
-          item.subtitle.toLowerCase().includes(q) ||
-          item.section.toLowerCase().includes(q),
-      )
-    : allItems.slice(0, 6);
+  const allItems = useMemo(() => buildSearchItems(locale, t), [locale, t]);
+  const results = useMemo(() => filterSearchItems(allItems, query), [allItems, query]);
+  const q = query.trim();
 
   return (
     <AnimatePresence>
@@ -168,39 +83,22 @@ export default function SearchOverlay({
                 {q.length === 0 && (
                   <div className="search-group-label">{t("search.quickLinks")}</div>
                 )}
-                {results.map((r, i) =>
-                  r.projectSlug ? (
-                    <Link
-                      key={i}
-                      href={`/projects/${r.projectSlug}`}
-                      className="search-result-item"
-                      onClick={handleClose}
-                    >
-                      <div>
-                        <div className="search-result-title">{r.title}</div>
-                        <div className="search-result-sub">{r.subtitle}</div>
-                      </div>
-                      <span className="search-result-section">
-                        {r.section} <FiArrowUpRight size={14} />
-                      </span>
-                    </Link>
-                  ) : (
-                    <a
-                      key={i}
-                      href={r.href}
-                      className="search-result-item"
-                      onClick={handleClose}
-                    >
-                      <div>
-                        <div className="search-result-title">{r.title}</div>
-                        <div className="search-result-sub">{r.subtitle}</div>
-                      </div>
-                      <span className="search-result-section">
-                        {r.section} <FiArrowUpRight size={14} />
-                      </span>
-                    </a>
-                  ),
-                )}
+                {results.map((r) => (
+                  <Link
+                    key={`${r.href}-${r.title}`}
+                    href={r.projectSlug ? `/projects/${r.projectSlug}` : r.href}
+                    className="search-result-item"
+                    onClick={handleClose}
+                  >
+                    <div>
+                      <div className="search-result-title">{r.title}</div>
+                      <div className="search-result-sub">{r.subtitle}</div>
+                    </div>
+                    <span className="search-result-section">
+                      {r.section} <FiArrowUpRight size={14} />
+                    </span>
+                  </Link>
+                ))}
               </div>
             ) : (
               <div className="search-no-results">

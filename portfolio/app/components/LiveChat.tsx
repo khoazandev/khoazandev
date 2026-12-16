@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiMessageCircle, FiX, FiSend } from "react-icons/fi";
 import { useLocale } from "../i18n";
+import { normalizeSearchText } from "../lib/search";
 
 interface Message {
   id: number;
@@ -55,30 +56,71 @@ function LiveChatSession({
   ];
 
   const getBotReply = (userText: string) => {
-    const low = userText.toLowerCase();
-    if (low.includes("kinh nghiệm") || low.includes("exp") || low.includes("intern") || low.includes("thực tập") || low.includes("adsagency") || low.includes("yoot")) {
+    const low = normalizeSearchText(userText);
+    if (
+      low.includes("kinh nghiem") ||
+      low.includes("exp") ||
+      low.includes("intern") ||
+      low.includes("thuc tap") ||
+      low.includes("adsagency") ||
+      low.includes("yoot")
+    ) {
       return t("chat.a.exp");
-    }
-    if (low.includes("stack") || low.includes("skill") || low.includes("kỹ năng") || low.includes("công nghệ")) {
-      return t("chat.a.stack");
     }
     if (
       low.includes("project") ||
-      low.includes("dự án") ||
+      low.includes("du an") ||
       low.includes("smarthire") ||
       low.includes("ielts") ||
       low.includes("procon") ||
       low.includes("hexudon") ||
+      low.includes("naprock") ||
+      low.includes("solver") ||
       low.includes("axiom") ||
       low.includes("interviewbridge") ||
       low.includes("multi-agent") ||
-      low.includes("rust") ||
       low.includes("wordpress") ||
+      low.includes("flatsome") ||
+      low.includes("novacart") ||
+      low.includes("ecommerce") ||
+      low.includes("e-commerce") ||
+      low.includes("thuong mai") ||
       low.includes("cli")
     ) {
       return t("chat.a.projects");
     }
-    if (low.includes("cv") || low.includes("email") || low.includes("liên hệ") || low.includes("contact") || low.includes("phone") || low.includes("sđt")) {
+    if (
+      low.includes("stack") ||
+      low.includes("skill") ||
+      low.includes("ky nang") ||
+      low.includes("cong nghe") ||
+      low.includes("java") ||
+      low.includes("spring") ||
+      low.includes("fastapi") ||
+      low.includes("python") ||
+      low.includes("rust") ||
+      low.includes("typescript") ||
+      low.includes("react") ||
+      low.includes("next") ||
+      low.includes("tailwind") ||
+      low.includes("docker") ||
+      low.includes("postgres") ||
+      low.includes("mysql") ||
+      low.includes("zustand") ||
+      low.includes("redux") ||
+      low.includes("backend")
+    ) {
+      return t("chat.a.stack");
+    }
+    if (
+      low.includes("cv") ||
+      low.includes("resume") ||
+      low.includes("email") ||
+      low.includes("lien he") ||
+      low.includes("contact") ||
+      low.includes("phone") ||
+      low.includes("sdt")
+    ) {
       return t("chat.a.contact");
     }
     return t("chat.autoReply");

@@ -22,8 +22,8 @@ Static-exported, bilingual (`EN`/`VI`) developer portfolio and engineering case-
 - **Portfolio Landing Page (`app/page.tsx`):** Hero, work experience timeline, tech-filterable projects grid (`PROJECT_FILTER_TECHS`), skills matrix, education & awards, and a client-side `mailto:` contact section.
 - **Static Case-Study Pages (`app/projects/[slug]/page.tsx`):** Dedicated SSG pages (`dynamicParams = false`) for 9 projects with Overview (Challenge/Solution, KPI metrics, capabilities), Architecture (data flow, tech stack & rationale, engineering highlights), and copyable Setup & Walkthrough sections. Public repos link to GitHub; private repos display a non-linked **Private Repository** badge.
 - **Bilingual `EN` / `VI` & Dark / Light Theme:** Persisted via `localStorage` with cross-tab synchronization (`useSyncExternalStore`) and safe in-memory fallback when storage is restricted.
-- **Interactive Navigation & UX:** Bilingual `Ctrl/⌘ + K` command search (`SearchOverlay.tsx`), floating local Q&A widget (`LiveChat.tsx`), reduced-motion-aware session-once preloader (`Preloader.tsx`), canvas `ParticleField`, `TiltCard`, and pointer-fine `CustomCursor`.
-- **Per-Route Social Metadata:** Root and per-project OpenGraph / Twitter Card tags generated statically from `app/lib/metadata.ts`.
+- **Interactive Navigation & UX:** Bilingual, accent-insensitive `Ctrl/⌘ + K` command search (`SearchOverlay.tsx` + `lib/search.ts`) across both the landing page and case studies, floating local Q&A widget (`LiveChat.tsx`), reduced-motion-aware session-once preloader (`Preloader.tsx`), canvas `ParticleField`, `TiltCard`, custom glassmorphic `404` (`app/not-found.tsx`), and pointer-fine `CustomCursor`.
+- **Per-Route Social Metadata & SEO:** Root and per-project OpenGraph / Twitter Card tags + canonical links generated statically from `app/lib/metadata.ts`, paired with `trailingSlash: true`, `app/robots.ts`, and `app/sitemap.ts`.
 
 ## Architecture
 
@@ -76,14 +76,18 @@ portfolio/
 │   ├── data/
 │   │   └── projectDetails.ts      # Single source of truth for all 9 projects
 │   ├── lib/
-│   │   ├── metadata.ts            # Static OG/Twitter metadata builders
+│   │   ├── metadata.ts            # Static OG/Twitter & canonical metadata builders
 │   │   ├── preloader.ts           # Preloader display & session gating logic
+│   │   ├── search.ts              # Bilingual, accent-insensitive command search index
 │   │   └── theme.ts               # Theme parser & inline head FOUC script
 │   ├── projects/[slug]/page.tsx   # SSG route (generateStaticParams)
 │   ├── globals.css                # Theme tokens and responsive styles
 │   ├── i18n.ts                    # EN/VI translations and context hook
 │   ├── layout.tsx                 # Root layout, fonts, head scripts & providers
-│   └── page.tsx                   # Main portfolio page
+│   ├── not-found.tsx              # Custom bilingual glassmorphic 404 page
+│   ├── page.tsx                   # Main portfolio page
+│   ├── robots.ts                  # Static robots.txt generator
+│   └── sitemap.ts                 # Static sitemap.xml generator
 ├── public/                        # Static images, SVG favicon & EN/VI PDF CVs
 ├── tests/
 │   └── portfolio.test.mjs         # Built-in node:test unit & security suite
@@ -94,8 +98,8 @@ portfolio/
 
 ## Tech Stack
 
-- **Framework & Runtime:** Next.js `16.5.1` (App Router, `output: "export"`), React `19.2.3`, TypeScript `5`
-- **UI & Animation:** Framer Motion `12.37.0`, `react-icons` `5.6.0`, custom CSS tokens (`app/globals.css`), `next/font/google` (`Space_Grotesk`, `JetBrains_Mono`)
+- **Framework & Runtime:** Next.js `16.5.1` (App Router, `output: "export"`, `trailingSlash: true`), React `19.3.1`, TypeScript `5`
+- **UI & Animation:** Framer Motion `12.37.0`, `react-icons` `5.7.0`, custom CSS tokens (`app/globals.css`), `next/font/google` (`Space_Grotesk`, `JetBrains_Mono`)
 - **Quality & Testing:** ESLint `9` (`eslint-config-next/core-web-vitals` & `typescript`), Node.js built-in `node:test` + `typescript` transpiler
 - **CI/CD & Hosting:** GitHub Actions (Node 22), Dependabot (`.github/dependabot.yml`), GitHub Pages
 

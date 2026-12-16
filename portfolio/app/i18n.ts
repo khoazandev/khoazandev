@@ -171,13 +171,19 @@ export const translations: Record<Locale, Record<string, string>> = {
       "Khoa completed 2 internships in 2026: 1) Web Designer & Frontend Intern at AdsAgency.vn (Jul–Oct 2026, built 10+ client websites, PageSpeed 85+) and 2) Frontend Developer Intern at YOOT Edu (Apr–Jul 2026, built 20+ React/TS components, 15+ APIs, boosted Lighthouse from 68 to 88+).",
     "chat.q.stack": "Core Tech Stack?",
     "chat.a.stack":
-      "React.js, Next.js, TypeScript, TailwindCSS, Redux Toolkit, Zustand, React Hook Form, Zod, Axios, RESTful APIs, Figma (pixel-perfect slicing), Vitest, and Google Gemini AI SDK.",
+      "Frontend: React.js, Next.js, TypeScript, TailwindCSS, Redux Toolkit, Zustand, React Hook Form, Zod, Axios, Figma & Vitest. Backend & Systems: Java / Spring Boot, Python / FastAPI, Rust, PostgreSQL/MySQL, Docker, GitHub Actions & Google Gemini AI SDK.",
     "chat.q.projects": "Top Projects?",
     "chat.a.projects":
       "Flagships: 1) SmartHire (Next.js + TS + Zustand Kanban & CV Builder) & 2) IELTS_WEB (React + Vite + Gemini AI SDK). Recent builds: HEXUDON (Procon 2026 pure Rust solver with 0 crates, ALNS/SA & 2-PC TCP cluster), Axiom (Next.js 16 + LiveKit WebRTC + Live RAG), InterviewBridge AI (EN → VI AI mock interview practice app — Electron + offline GPU CTranslate2 + CLI), Multi Agent CLI (Rust + WSL Herdr), and WordPress Agent Skills.",
     "chat.q.contact": "Contact & CV?",
     "chat.a.contact":
       "Email: levankhoa2004@gmail.com · Phone: 0766 772 215 · LinkedIn: linkedin.com/in/khoazandev.",
+
+    "notFound.badge": "404 // ROUTE_NOT_FOUND",
+    "notFound.title": "Page Not Found",
+    "notFound.desc": "The page you're looking for doesn't exist or has been moved.",
+    "notFound.home": "Back to Portfolio",
+    "notFound.projects": "Explore Projects",
 
     "footer.text": "Engineered with Next.js 16, TypeScript & Framer Motion.",
   },
@@ -348,13 +354,19 @@ export const translations: Record<Locale, Record<string, string>> = {
       "Khoa đã trải qua 2 kỳ thực tập: 1) Web Designer & Frontend Intern tại AdsAgency.vn (07/2026 – 10/2026: thiết kế & lập trình 10+ website/landing page, PageSpeed 85+) và 2) Frontend Developer Intern tại YOOT Edu (04/2026 – 07/2026: phát triển 20+ React/TS components, tích hợp 15+ APIs, nâng Lighthouse từ 68 lên 88+).",
     "chat.q.stack": "Tech Stack chính?",
     "chat.a.stack":
-      "React.js, Next.js, TypeScript, TailwindCSS, Redux Toolkit, Zustand, React Hook Form, Zod, Axios, RESTful API, Figma (chuyển đổi pixel-perfect), Vitest, Google Gemini AI SDK và SEO On-page.",
+      "Frontend: React.js, Next.js, TypeScript, TailwindCSS, Redux Toolkit, Zustand, React Hook Form, Zod, Axios, Figma & Vitest. Backend & Hệ thống: Java / Spring Boot, Python / FastAPI, Rust, PostgreSQL/MySQL, Docker, GitHub Actions & Google Gemini AI SDK.",
     "chat.q.projects": "Dự án nổi bật?",
     "chat.a.projects":
       "Dự án trọng điểm: 1) SmartHire (Next.js + TS + Zustand Kanban & CV Builder) & 2) IELTS_WEB (React + Vite + Gemini AI SDK). Dự án mới: HEXUDON (bộ giải Rust thuần Procon 2026 không crate ngoài, ALNS/SA & cụm 2 máy TCP), Axiom (Next.js 16 + LiveKit WebRTC + Live RAG), InterviewBridge AI (công cụ luyện phỏng vấn song ngữ EN → VI với AI — Electron + GPU CTranslate2 offline + CLI), Multi Agent CLI (Rust + WSL Herdr) & WordPress Agent Skills.",
     "chat.q.contact": "Liên hệ & Tải CV?",
     "chat.a.contact":
       "Email: levankhoa2004@gmail.com · SĐT: 0766 772 215 · LinkedIn: linkedin.com/in/khoazandev.",
+
+    "notFound.badge": "404 // ROUTE_NOT_FOUND",
+    "notFound.title": "Không tìm thấy trang",
+    "notFound.desc": "Trang bạn đang tìm không tồn tại hoặc đã được di chuyển.",
+    "notFound.home": "Về trang chủ",
+    "notFound.projects": "Xem dự án",
 
     "footer.text": "Xây dựng với Next.js 16, TypeScript & Framer Motion.",
   },

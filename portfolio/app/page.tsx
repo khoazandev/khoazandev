@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "framer-motion";
 import {
   FiSearch,
   FiMoon,
@@ -66,6 +66,10 @@ function ScrollReveal({
   delay?: number;
   variant?: "up" | "left" | "right" | "scale";
 }) {
+  const prefersReducedMotion = useReducedMotion();
+  if (prefersReducedMotion) {
+    return <div>{children}</div>;
+  }
   const hidden = {
     opacity: 0,
     y: variant === "up" ? 48 : variant === "scale" ? 28 : 16,
@@ -104,6 +108,7 @@ function SectionHeader({ label, title }: { label: string; title: string }) {
 }
 
 function TechMarquee() {
+  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const xOffset = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
   const items = [
@@ -128,7 +133,10 @@ function TechMarquee() {
 
   return (
     <div className="marquee-section" aria-hidden="true">
-      <motion.div className="marquee-scroll-shift" style={{ x: xOffset }}>
+      <motion.div
+        className="marquee-scroll-shift"
+        style={prefersReducedMotion ? undefined : { x: xOffset }}
+      >
         <div className="marquee-track">
           {loop.map((item, idx) => (
             <span className="marquee-pill" key={idx}>
@@ -143,6 +151,7 @@ function TechMarquee() {
 }
 
 function ParallaxOrbs() {
+  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const y1 = useTransform(scrollYProgress, [0, 1], [0, -240]);
   const y2 = useTransform(scrollYProgress, [0, 1], [0, 200]);
@@ -150,9 +159,9 @@ function ParallaxOrbs() {
 
   return (
     <div className="floating-orbs">
-      <motion.div className="floating-orb" style={{ y: y1 }} />
-      <motion.div className="floating-orb" style={{ y: y2 }} />
-      <motion.div className="floating-orb" style={{ y: y3 }} />
+      <motion.div className="floating-orb" style={prefersReducedMotion ? undefined : { y: y1 }} />
+      <motion.div className="floating-orb" style={prefersReducedMotion ? undefined : { y: y2 }} />
+      <motion.div className="floating-orb" style={prefersReducedMotion ? undefined : { y: y3 }} />
     </div>
   );
 }
@@ -660,7 +669,7 @@ function Projects() {
                   className="project-action-btn"
                 >
                   <FiDownload size={15} />
-                  {t("projects.releaseShort")}
+                  {p.releaseShort ?? t("projects.releaseShort")}
                 </a>
               )}
               {p.github ? (

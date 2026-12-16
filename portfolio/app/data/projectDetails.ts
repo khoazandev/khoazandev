@@ -51,8 +51,14 @@ export interface ProjectDetail {
   accent: string;
   preview?: string;
   github?: string;
+  secondaryGithub?: {
+    url: string;
+    label: LocalizedText;
+  };
   live?: string;
   release?: string;
+  releaseLabel?: LocalizedText;
+  releaseShort?: string;
   metrics: ProjectMetric[];
   problem: LocalizedText;
   solution: LocalizedText;
@@ -132,7 +138,14 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
     accent: "linear-gradient(135deg, rgba(0, 255, 136, 0.16), rgba(59, 130, 246, 0.14))",
     preview: "/khoazandev/project-smarthire.png",
     github: "https://github.com/khoazandev/smart-hire-web",
+    secondaryGithub: {
+      url: "https://github.com/khoazandev/smart-hire-backend",
+      label: { en: "Backend Repo", vi: "Repo Backend" },
+    },
     live: "https://khoazandev.github.io/smart-hire-web/",
+    release: "https://github.com/khoazandev/smart-hire-web/releases/latest",
+    releaseLabel: { en: "Release v1.0.0", vi: "Bản phát hành v1.0.0" },
+    releaseShort: "v1.0",
     metrics: [
       { value: "13+ APIs", label: { en: "REST Endpoints Integrated", vi: "REST API đã tích hợp" } },
       { value: "Team of 5", label: { en: "Agile Engineering Squad", vi: "Quy mô nhóm phát triển" } },
@@ -346,6 +359,9 @@ npm run dev`,
     preview: "/khoazandev/project-ielts.png",
     github: "https://github.com/khoazandev/IELTS_WEB",
     live: "https://khoazandev.github.io/IELTS_WEB/",
+    release: "https://github.com/khoazandev/IELTS_WEB/releases/latest",
+    releaseLabel: { en: "Release v1.1.0", vi: "Bản phát hành v1.1.0" },
+    releaseShort: "v1.1",
     metrics: [
       { value: "4 Skills", label: { en: "Full IELTS Exam Simulation", vi: "Đầy đủ 4 kỹ năng IELTS" } },
       { value: "Gemini AI", label: { en: "Structured JSON Rubric Grading", vi: "Chấm điểm JSON theo tiêu chí" } },
@@ -1225,6 +1241,8 @@ interviewbridge context --cv cv.docx --jd jd.md --role "Frontend @ Acme"`,
     accent: "linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(59, 130, 246, 0.1))",
     github: "https://github.com/khoazandev/multi-agent-cli",
     release: "https://github.com/khoazandev/multi-agent-cli/releases/latest",
+    releaseLabel: { en: "Release v1.0.0", vi: "Bản phát hành v1.0.0" },
+    releaseShort: "v1.0",
     metrics: [
       { value: "Rust eframe", label: { en: "Native Windows Desktop GUI", vi: "App Windows Rust thuần" } },
       { value: "4 Panes / Tab", label: { en: "Herdr Multi-Pane Terminal", vi: "4 Pane mỗi Tab Terminal" } },

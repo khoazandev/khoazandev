@@ -57,6 +57,7 @@ const themeMod = loadTsModule(path.join(PORTFOLIO_ROOT, "app/lib/theme.ts"));
 const preloaderMod = loadTsModule(path.join(PORTFOLIO_ROOT, "app/lib/preloader.ts"));
 const projectsMod = loadTsModule(path.join(PORTFOLIO_ROOT, "app/data/projectDetails.ts"));
 const metadataMod = loadTsModule(path.join(PORTFOLIO_ROOT, "app/lib/metadata.ts"));
+const searchMod = loadTsModule(path.join(PORTFOLIO_ROOT, "app/lib/search.ts"));
 const i18nMod = loadTsModule(path.join(PORTFOLIO_ROOT, "app/i18n.ts"), {
   react: {
     createContext: (def) => ({ _defaultValue: def }),
@@ -236,11 +237,16 @@ test("InterviewBridge AI is positioned as a mock interview practice tool with pr
 test("root and per-project static metadata builder produces valid OpenGraph/Twitter tags", () => {
   assert.ok(metadataMod.ROOT_METADATA.openGraph);
   assert.ok(metadataMod.ROOT_METADATA.twitter);
+  assert.equal(metadataMod.ROOT_METADATA.alternates?.canonical, metadataMod.SITE_URL);
+
+  const nextConfigSource = fs.readFileSync(path.join(PORTFOLIO_ROOT, "next.config.ts"), "utf8");
+  assert.match(nextConfigSource, /trailingSlash:\s*true/);
 
   for (const p of projectsMod.PROJECT_DETAILS) {
     const meta = metadataMod.buildProjectMetadata(p);
     assert.equal(meta.title, p.title);
     assert.equal(meta.description, p.tagline.en);
+    assert.equal(meta.alternates?.canonical, `${metadataMod.SITE_URL}projects/${p.slug}/`);
     assert.equal(meta.openGraph.url, `${metadataMod.SITE_URL}projects/${p.slug}/`);
     assert.equal(meta.openGraph.title, `${p.title} — Lê Văn Khoa`);
 
@@ -249,6 +255,34 @@ test("root and per-project static metadata builder produces valid OpenGraph/Twit
       : metadataMod.OG_IMAGE;
     assert.equal(meta.openGraph.images[0].url, expectedImage);
     assert.equal(meta.twitter.images[0], expectedImage);
+  }
+});
+
+test("bilingual accent-insensitive search indexes EN, VI, and tech tags with basePath-safe routes", () => {
+  const enItems = searchMod.buildSearchItems("en", i18nMod.getTranslator("en"));
+  const viItems = searchMod.buildSearchItems("vi", i18nMod.getTranslator("vi"));
+
+  assert.ok(
+    searchMod.filterSearchItems(enItems, "tuyen dung").some((r) => r.projectSlug === "smarthire"),
+    "accentless Vietnamese query should match in EN mode",
+  );
+  assert.ok(
+    searchMod.filterSearchItems(viItems, "recruitment").some((r) => r.projectSlug === "smarthire"),
+    "English query should match in VI mode",
+  );
+  assert.ok(
+    searchMod.filterSearchItems(viItems, "solver").some((r) => r.projectSlug === "procon-2026"),
+    "English keyword should match procon-2026 in VI mode",
+  );
+  assert.ok(
+    searchMod.filterSearchItems(viItems, "spring security").some((r) => r.projectSlug === "smarthire-backend"),
+    "tech stack keyword should match project in VI mode",
+  );
+
+  for (const item of [...enItems, ...viItems]) {
+    if (!item.projectSlug) {
+      assert.match(item.href, /^\/#/, `non-project search link should start with /#: ${item.href}`);
+    }
   }
 });
 

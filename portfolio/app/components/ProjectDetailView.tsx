@@ -25,11 +25,14 @@ import {
   FiCheckCircle,
   FiZap,
   FiBookOpen,
+  FiSearch,
 } from "react-icons/fi";
 import { useLocale } from "../i18n";
 import { useTheme } from "./ThemeProvider";
 import ParticleField from "./ParticleField";
 import CustomCursor from "./CustomCursor";
+import SearchOverlay from "./SearchOverlay";
+import LiveChat from "./LiveChat";
 import { PROJECT_DETAILS, getProjectDetail } from "../data/projectDetails";
 
 export default function ProjectDetailView({ slug }: { slug: string }) {
@@ -39,8 +42,20 @@ export default function ProjectDetailView({ slug }: { slug: string }) {
   const { scrollYProgress } = useScroll();
   const [copiedShare, setCopiedShare] = useState(false);
   const [copiedCmdIdx, setCopiedCmdIdx] = useState<number | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
   const shareTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cmdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -87,6 +102,8 @@ export default function ProjectDetailView({ slug }: { slug: string }) {
       <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} />
       <ParticleField />
       <CustomCursor />
+      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <LiveChat />
 
       <header className="detail-navbar">
         <div className="detail-navbar-inner">
@@ -102,6 +119,17 @@ export default function ProjectDetailView({ slug }: { slug: string }) {
           </nav>
 
           <div className="navbar-right">
+            <button
+              type="button"
+              className="search-trigger-btn"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search"
+            >
+              <FiSearch size={15} />
+              <span className="search-trigger-text">{t("nav.searchHint")}</span>
+              <kbd className="search-kbd">⌘K</kbd>
+            </button>
+
             <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Theme toggle">
               {theme === "dark" ? <FiSun size={18} /> : <FiMoon size={18} />}
             </button>
@@ -163,7 +191,7 @@ export default function ProjectDetailView({ slug }: { slug: string }) {
                 className="project-action-btn primary"
               >
                 <FiDownload size={15} />
-                {t("projects.release")}
+                {project.releaseLabel?.[locale] ?? t("projects.release")}
               </a>
             )}
             {project.github ? (
@@ -181,6 +209,17 @@ export default function ProjectDetailView({ slug }: { slug: string }) {
                 <FiLock size={14} />
                 {t("projects.privateRepo")}
               </span>
+            )}
+            {project.secondaryGithub && (
+              <a
+                href={project.secondaryGithub.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-action-btn"
+              >
+                <FiGithub size={15} />
+                {project.secondaryGithub.label[locale]}
+              </a>
             )}
             <button type="button" className="project-action-btn" onClick={handleCopyShare}>
               {copiedShare ? <FiCheck size={15} /> : <FiShare2 size={15} />}
